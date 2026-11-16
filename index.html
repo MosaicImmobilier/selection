@@ -12,13 +12,15 @@
 <style>
 /* Mini-site MOSAIC (1.20.0) : la sélection de biens d'un client. Cette page ne contient aucune donnée : elle lit la sélection
    du client dans la base, par le code secret de son lien (?s=…), et rien d'autre. Plus rien après 15 jours.
-   Charte MOSAIC : Aftika, bleu #003269, nuit #001B4D, accent #009FE2, losange à facettes, angles droits. */
+   Charte MOSAIC : Figtree, bleu #003269, nuit #001B4D, accent #009FE2, losange à facettes, angles droits. */
 :root { --bleu: #003269; --accent: #009FE2; --nuit: #001B4D; --tuile: #EEF3F8; --gris: #4A5A75; --filet: #C9D3E0; --carte: #DCE3EC; --ok: #1F7A4D; --large: 1120px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
-@font-face { font-family: "Aftika"; font-weight: 100 500; font-display: swap; src: url("Aftika-Light.otf") format("opentype"); }
-@font-face { font-family: "Aftika"; font-weight: 600 900; font-display: swap; src: url("Aftika-Bold.otf") format("opentype"); }
-body { font-family: "Aftika", "Helvetica Neue", Arial, sans-serif; font-weight: 300; color: var(--bleu); background: #fff; line-height: 1.5; }
+@font-face { font-family: "Figtree"; font-weight: 100 450; font-display: swap; src: url("Figtree-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-weight: 451 550; font-display: swap; src: url("Figtree-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-weight: 551 650; font-display: swap; src: url("Figtree-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-weight: 651 900; font-display: swap; src: url("Figtree-Bold.ttf") format("truetype"); }
+body { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; font-weight: 400; color: var(--bleu); background: #fff; line-height: 1.5; }
 b, strong { font-weight: 700; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -43,7 +45,7 @@ a { color: inherit; }
 .btn.accent:hover { background: #0089C4; border-color: #0089C4; }
 .btn.clair { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .btn.clair:hover { background: rgba(255,255,255,.1); border-color: #fff; }
-.btn.fantome { background: transparent; border-color: transparent; color: rgba(255,255,255,.75); font-weight: 300; text-decoration: underline; text-underline-offset: 3px; }
+.btn.fantome { background: transparent; border-color: transparent; color: rgba(255,255,255,.75); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 .btn.choisi { background: #fff; border-color: #fff; color: var(--bleu); }
 .btn:disabled { opacity: .6; cursor: default; }
 .btn.discret { border-color: var(--filet); font-size: 14px; padding: 11px 16px; }
@@ -107,7 +109,7 @@ body:not(.da) .carte-bien .prix > div { background: var(--tuile); }
 .tuile { padding: 18px 20px; }
 .tuile + .tuile { border-left: 1px solid var(--carte); }
 .tuile .v { font-weight: 700; font-size: 22px; margin-top: 6px; line-height: 1.15; }
-.tuile .v small { display: block; font-size: 12px; font-weight: 300; color: var(--gris); margin-top: 2px; }
+.tuile .v small { display: block; font-size: 12px; font-weight: 400; color: var(--gris); margin-top: 2px; }
 
 /* Les 4 blocs en carré : Le bien | Conditions, puis Caractéristiques | Situation, hauts et bas alignés */
 .corps { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px 44px; margin-top: 40px; }
@@ -142,7 +144,7 @@ td.v { color: var(--bleu); font-weight: 700; padding-left: 12px; text-align: rig
 .reponse .losange-fond { position: absolute; right: -30px; top: -40px; width: 170px; opacity: .14; pointer-events: none; }
 .reponse .dedans-r { position: relative; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; }
 .reponse .q { font-weight: 700; font-size: 22px; line-height: 1.2; }
-.reponse .q small { display: block; font-weight: 300; font-size: 14px; color: rgba(255,255,255,.75); margin-top: 4px; }
+.reponse .q small { display: block; font-weight: 400; font-size: 14px; color: rgba(255,255,255,.75); margin-top: 4px; }
 .boutons { display: flex; flex-wrap: wrap; gap: 10px; }
 .merci { flex-basis: 100%; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
 .merci[hidden] { display: none; }
@@ -328,7 +330,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
 .bv-bien h3 { font-weight: 700; font-size: 19px; line-height: 1.25; }
 .bv-bien .sous { color: var(--gris); font-size: 15px; }
 .bv-bien .prix { font-weight: 700; font-size: 18px; text-align: right; white-space: nowrap; }
-.bv-bien .prix small { display: block; font-weight: 300; font-size: 12px; color: var(--gris); }
+.bv-bien .prix small { display: block; font-weight: 400; font-size: 12px; color: var(--gris); }
 .bv-bien .quand { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--bleu); }
 .bv-bien .quand svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
 .bv-bien .adresse { grid-column: 1 / -1; font-size: 15px; }
@@ -399,7 +401,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   const page = document.getElementById("page");
   const params = new URLSearchParams(location.search);
   const jeton = params.get("s") || "", jetonBon = params.get("bon") || "";
-  // L'espace fine des nombres (150 000 €, U+202F) n'existe pas dans la police Aftika : remplacée par une espace insécable ordinaire
+  // L'espace fine des nombres (150 000 €, U+202F) n'existe pas dans la police Figtree : remplacée par une espace insécable ordinaire
   const e = (t) => String(t ?? "").replace(/\u202f/g, "\u00a0").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const date = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const telLien = (t) => "tel:" + String(t || "").replace(/[^\d+]/g, "").replace(/^0/, "+33");
