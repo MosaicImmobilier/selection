@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#001B4D">
-<title>Votre sélection · MOSAIC Immobilier d'entreprise</title>
+<title>Votre sélection · Mosaic Immobilier</title>
 <link rel="icon" href="favicon.png">
 <style>
 /* Mini-site MOSAIC (1.20.0) : la sélection de biens d'un client. Cette page ne contient aucune donnée : elle lit la sélection
@@ -38,7 +38,7 @@ a { color: inherit; }
 
 /* Boutons */
 .btn { font: inherit; font-weight: 700; font-size: 15px; padding: 13px 20px; border: 1px solid var(--bleu); background: #fff; color: var(--bleu); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: background .15s, color .15s, border-color .15s; }
-.btn svg { width: 17px; height: 17px; flex: none; }
+.btn svg { width: 18px; height: 18px; flex: none; }
 .btn.plein { background: var(--bleu); color: #fff; }
 .btn.plein:hover { background: var(--nuit); }
 .btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -198,7 +198,7 @@ td.v { color: var(--bleu); font-weight: 700; padding-left: 12px; text-align: rig
 .conseiller .nom { font-weight: 700; font-size: 22px; line-height: 1.2; }
 .conseiller .coord { margin-top: 20px; display: grid; gap: 8px; position: relative; }
 .conseiller .coord a { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; }
-.conseiller .coord svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+.conseiller .coord svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
 .conseiller .boutons { margin-top: 22px; position: relative; }
 
 /* Pied de page */
@@ -372,25 +372,31 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   .bv-bien { grid-template-columns: 1fr; } .bv-bien .prix { text-align: left; }
   .bv-valider .btn { width: 100%; min-width: 0; }
 }
+/* Liste de choix aux couleurs MOSAIC (règle du 24/11), à la place de la liste grise du système ; le téléphone garde sa roue */
+.liste-mosaic { position: absolute; z-index: 50; background: #fff; border: 1px solid var(--accent); border-top: 0; max-height: 300px; overflow-y: auto; box-shadow: 0 8px 20px rgba(0,50,105,.12); }
+.liste-mosaic button { display: block; width: 100%; text-align: left; font: inherit; font-size: 15px; color: var(--bleu); border: 0; border-bottom: 1px solid var(--tuile); border-radius: 0; background: #fff; padding: 10px 12px; cursor: pointer; }
+.liste-mosaic button:last-child { border-bottom: 0; }
+.liste-mosaic button:hover, .liste-mosaic button:focus { background: var(--tuile); outline: none; }
+.liste-mosaic button.choisi { font-weight: 700; }
 </style>
 </head>
 <body class="da">
 <header class="haut"><div class="dedans">
-  <img src="logo_mosaic.png" alt="MOSAIC Immobilier d'entreprise">
-  <div class="droite"><div class="qui" id="qui_haut"></div><a class="btn plein petit" id="tel_haut" href="tel:+33493482709"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler</span></a></div>
+  <img src="logo_mosaic.png" alt="Mosaic Immobilier">
+  <div class="droite"><div class="qui" id="qui_haut"></div><a class="btn plein petit" id="tel_haut" href="tel:+33493482709"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M3.76 2h4.71l1.77 5.29-2.65 1.77a12.94 12.94 0 0 0 7.35 7.35l1.77-2.65 5.29 1.77v4.71a1.76 1.76 0 0 1-1.76 1.76A18.82 18.82 0 0 1 2 3.76 1.76 1.76 0 0 1 3.76 2z"/></svg><span>Appeler</span></a></div>
 </div></header>
 <main id="page"><p class="chargement">Chargement de votre sélection…</p></main>
 <footer><div class="dedans"><div class="filet"><i></i></div>
-  <div class="ligne"><img src="logo_mosaic_blanc.png" alt="MOSAIC Immobilier d'entreprise"><a class="site" href="https://www.mosaicimmobilier.com" target="_blank" rel="noopener">www.mosaicimmobilier.com</a></div>
+  <div class="ligne"><img src="logo_mosaic_blanc.png" alt="Mosaic Immobilier"><a class="site" href="https://www.mosaicimmobilier.com" target="_blank" rel="noopener">www.mosaicimmobilier.com</a></div>
   <p class="note"><span id="note_adresse">Les adresses exactes vous sont communiquées pour chaque visite confirmée.</span> Documents non contractuels, établis d'après les informations des propriétaires ; surfaces et conditions à confirmer avant toute signature.</p>
-  MOSAIC Immobilier d'entreprise · SAS au capital de 1 500 € · 57 avenue Docteur Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes<br>
+  Mosaic Immobilier · SAS au capital de 1 500 € · 57 avenue Docteur Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes<br>
   Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 0605 2025 000 000 187 délivrée par la CCI Nice Côte d'Azur · Titulaire ne recevant ni fonds, ni effets, ni valeurs<br>
   Garantie financière et assurance RCP : GALIAN-SMABTP, n° GF0000012169 · Barème d'honoraires sur www.mosaicimmobilier.com
 </div></footer>
 <div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photos du bien">
-  <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <button type="button" class="prec" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button type="button" class="suiv" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  <button type="button" class="prec" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M15 4l-6 8 6 8"/></svg></button>
+  <button type="button" class="suiv" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M9 4l6 8-6 8"/></svg></button>
   <div class="compte"></div>
 </div>
 <script src="config.js"></script>
@@ -407,12 +413,12 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   const telLien = (t) => "tel:" + String(t || "").replace(/[^\d+]/g, "").replace(/^0/, "+33");
   const initiales = (nom) => String(nom || "").split(/\s+/).filter(Boolean).slice(0, 2).map((m) => m[0].toUpperCase()).join("");
   const ICONES = {
-    lieu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16"/><path d="m22 6-10 7L2 6"/></svg>',
-    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',
-    horloge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>',
+    lieu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12 22C7.68 16.59 4.97 12.81 4.97 9.03a7.03 7.03 0 0 1 14.06 0c0 3.78-2.7 7.57-7.03 12.97z"/><path d="M12 6.59a2.43 2.43 0 1 0 0 4.87 2.43 2.43 0 1 0 0-4.87z"/></svg>',
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M3.76 2h4.71l1.77 5.29-2.65 1.77a12.94 12.94 0 0 0 7.35 7.35l1.77-2.65 5.29 1.77v4.71a1.76 1.76 0 0 1-1.76 1.76A18.82 18.82 0 0 1 2 3.76 1.76 1.76 0 0 1 3.76 2z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M2.5 5.14h19v13.72H2.5z"/><path d="M3.13 5.88l8.87 6.65 8.87-6.65"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12 2v14.12"/><path d="M5.53 9.65l6.47 6.47 6.47-6.47"/><path d="M2.59 17.29v4.71h18.82v-4.71"/></svg>',
+    horloge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12 2.51a9.49 9.49 0 1 0 0 18.98 9.49 9.49 0 1 0 0-18.98z"/><path d="M12 6.73v5.27h4.22"/></svg>',
+    photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" width="16" height="16"><path d="M2.5 4.08h19v15.84H2.5z"/><path d="M5.67 19.92l4.75-6.34 2.37 3.17 1.58-2.11 3.96 5.28"/><path d="M16.75 6.74l1.37 1.83-1.37 1.83-1.37-1.83z"/></svg>',
   };
   // Seules les fonctions publiques de la base sont appelées (sélection, réponse, créneaux, demande de visite, horaire accepté, annulation), avec le code du lien ; aucune table n'est lisible
   async function rpc(nom, corps) {
@@ -439,7 +445,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
       <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div>
       <div class="boutons">${c.telephone ? `<a class="btn accent" href="${telLien(c.telephone)}">${ICONES.tel}Appeler</a>` : ""}${c.email ? `<a class="btn clair" href="mailto:${e(c.email)}">${ICONES.mail}Écrire</a>` : ""}</div></div>` : "";
   function message(titre, texte, c) {
-    document.title = `${titre} · MOSAIC Immobilier d'entreprise`;
+    document.title = `${titre} · Mosaic Immobilier`;
     document.body.classList.add("defile");
     page.innerHTML = `<div class="message"><img src="losange.png" alt="" style="width:44px;margin:0 auto 22px"><h1>${e(titre)}</h1><p>${texte}</p>${blocConseiller(c)}</div>`;
   }
@@ -595,10 +601,10 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     feminin(c);
     if (c.telephone) document.getElementById("tel_haut").href = telLien(c.telephone);
     if (c.nom) document.getElementById("qui_haut").innerHTML = `Votre consultant<b>${e(c.nom)}</b>`;
-    document.title = `${s.contenu?.titre || "Votre sélection"} · MOSAIC Immobilier d'entreprise`;
+    document.title = `${s.contenu?.titre || "Votre sélection"} · Mosaic Immobilier`;
     const villes = [...new Set(biens.map((b) => b.accroche).filter(Boolean))];
     const haut = `<section class="doc"><div class="carre"></div><div class="points"></div><div class="barre"></div><div class="dedans">
-        <img class="logo" src="logo_mosaic.png" alt="MOSAIC Immobilier d'entreprise">
+        <img class="logo" src="logo_mosaic.png" alt="Mosaic Immobilier">
         <div class="surtitre">Sélection privée · ${e(s.contenu?.client || "pour vous")}</div>
         <h1>${biens.length > 1 ? `Votre sélection de ${biens.length} biens` : "Le bien choisi pour vous"}</h1>
         <p class="sous">Choisis pour vous d'après votre recherche</p>
@@ -739,7 +745,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   // dès la signature. Le texte signé est recalculé et figé par la base, jamais celui de la page. « &sur_place=1 » : lien ouvert
   // sur le téléphone du consultant, au moment de la visite.
   const FORMES = ["SAS", "SASU", "SARL", "EURL", "SA", "SCI", "SNC", "SELARL", "Association", "Autre"];
-  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19z"/><path d="M7.75 12.25l3 3 5.5-6"/></svg>';
   const euros = (n) => Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 0 }) + " €";
   const designation = (b) => [b.type || "Bien", b.surface ? `de ${Number(b.surface).toLocaleString("fr-FR")} m²` : "", b.ville ? `à ${b.ville}` : ""].filter(Boolean).join(" ");
   const adresseDe = (b) => [b.adresse, [b.code_postal, b.ville].filter(Boolean).join(" ")].filter((x) => String(x || "").trim()).join(", ");
@@ -775,9 +781,9 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     // Mention du bas de page : selon que l'adresse est déjà donnée ou pas
     const note = (t) => { const n = document.getElementById("note_adresse"); if (n) n.textContent = t; };
     note(x.statut === "signe" || x.adresse_donnee ? "" : "L'adresse exacte du bien s'affiche dès la signature de votre bon de visite.");
-    document.title = `Bon de visite · MOSAIC Immobilier d'entreprise`;
+    document.title = `Bon de visite · Mosaic Immobilier`;
     const tete = (titre, sous) => `<section class="doc"><div class="carre"></div><div class="points"></div><div class="barre"></div><div class="dedans">
-        <img class="logo" src="logo_mosaic.png" alt="MOSAIC Immobilier d'entreprise">
+        <img class="logo" src="logo_mosaic.png" alt="Mosaic Immobilier">
         <div class="surtitre">Bon de visite · ${e(vi.societe || "votre société")}</div><h1>${titre}</h1><p class="sous">${sous}</p></div></section>`;
 
     if (x.statut === "signe") {
@@ -808,6 +814,34 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
           <div class="bv-valider"><button type="button" class="btn accent" id="bv_signer">${plusieurs ? `Signer les ${bons.length} bons de visite` : "Signer le bon de visite"}</button><span class="bv-erreur" id="bv_erreur" role="alert"></span></div></div>
         <div class="bv-bloc">${blocConseiller(c)}</div>
       </div>`;
+
+    // Forme juridique : liste aux couleurs MOSAIC sur ordinateur (souris ou clavier) ; la liste du système reste derrière et garde la valeur
+    (() => {
+      const sel = document.getElementById("bv_forme");
+      if (!sel || matchMedia("(pointer: coarse)").matches) return;
+      let boite = null;
+      const fermer = () => { if (boite) { boite.remove(); boite = null; } };
+      const ouvrir = () => {
+        fermer();
+        const opts = [...sel.options].filter((o) => o.value !== "");
+        boite = document.createElement("div"); boite.className = "liste-mosaic"; boite.setAttribute("role", "listbox");
+        opts.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "option"); b.textContent = o.textContent; if (o.selected) b.className = "choisi";
+          b.onclick = () => { sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); fermer(); sel.focus(); }; boite.appendChild(b); });
+        document.body.appendChild(boite);
+        const r = sel.getBoundingClientRect();
+        boite.style.left = r.left + scrollX + "px"; boite.style.top = r.bottom + scrollY + "px"; boite.style.width = r.width + "px";
+        boite.scrollIntoView({ block: "nearest", behavior: "smooth" }); // toute la liste visible, même quand la case est en bas de l'écran
+        boite.onkeydown = (ev) => {
+          const l = [...boite.children], i = l.indexOf(document.activeElement);
+          if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (ev.key === "ArrowDown" ? 1 : -1)))].focus(); }
+          else if (ev.key === "Escape" || ev.key === "Tab") { fermer(); sel.focus(); }
+        };
+      };
+      sel.addEventListener("mousedown", (ev) => { ev.preventDefault(); sel.focus(); boite ? fermer() : ouvrir(); });
+      sel.addEventListener("keydown", (ev) => { if ([" ", "Enter", "ArrowDown", "ArrowUp"].includes(ev.key)) { ev.preventDefault(); ouvrir(); (boite.querySelector(".choisi") || boite.firstChild)?.focus(); } });
+      document.addEventListener("mousedown", (ev) => { if (boite && !boite.contains(ev.target) && ev.target !== sel) fermer(); });
+      addEventListener("resize", fermer);
+    })();
 
     // Cadre de signature : doigt, stylet ou souris
     const cv = document.getElementById("bv_canvas"), vide = document.getElementById("bv_vide"), ctx = cv.getContext("2d");
