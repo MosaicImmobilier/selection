@@ -12,7 +12,7 @@
 <style>
 /* Mini-site MOSAIC (1.20.0) : la sélection de biens d'un client. Cette page ne contient aucune donnée : elle lit la sélection
    du client dans la base, par le code secret de son lien (?s=…), et rien d'autre. Plus rien après 15 jours.
-   Charte MOSAIC : Figtree, bleu #003269, nuit #001B4D, accent #009FE2, losange à facettes, angles droits. */
+   Charte Mosaic : Figtree, bleu #003269, nuit #001B4D, accent #009FE2, losange à facettes, angles droits. */
 :root { --bleu: #003269; --accent: #009FE2; --nuit: #001B4D; --tuile: #EEF3F8; --gris: #4A5A75; --filet: #C9D3E0; --carte: #DCE3EC; --ok: #1F7A4D; --large: 1120px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -440,7 +440,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   const feminin = (c) => { FEM = c?.civilite === "Mme"; accorderPage(); };
   new MutationObserver(accorderPage).observe(document.body, { childList: true, subtree: true, characterData: true });
   const blocConseiller = (c) => c && c.nom ? `<div class="conseiller"><img class="losange-fond" src="losange.png" alt="">
-      <div class="lbl">${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"} MOSAIC</div>
+      <div class="lbl">${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"} Mosaic</div>
       <div class="ident">${/^https:\/\//.test(c.photo || "") ? `<img class="portrait" src="${e(c.photo)}" alt="">` : `<div class="initiales">${e(initiales(c.nom))}</div>`}<div><div class="nom">${e(c.nom)}</div></div></div>
       <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div>
       <div class="boutons">${c.telephone ? `<a class="btn accent" href="${telLien(c.telephone)}">${ICONES.tel}Appeler</a>` : ""}${c.email ? `<a class="btn clair" href="mailto:${e(c.email)}">${ICONES.mail}Écrire</a>` : ""}</div></div>` : "";
@@ -509,7 +509,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
           ${(b.equipements || []).length ? `<ul class="puces">${b.equipements.map((x) => `<li>${e(x)}</li>`).join("")}</ul>` : ""}</div>
         <div class="c-cond"><h3 class="sec"><span class="losange"></span>${e(b.titre_conditions)}</h3><table><tbody>${(b.conditions || []).map((x) => `<tr><td>${e(x.k)}</td><td class="v">${e(x.v)}</td></tr>`).join("")}
           ${b.dpe ? `<tr><td>DPE</td><td class="v">${b.dpe_lettre ? `<span class="dpe">${LETTRES.map(([l, c]) => `<span class="${l === b.dpe_lettre ? "oui" : ""}" style="background:${c}">${l}</span>`).join("")}</span>` : e(b.dpe)}</td></tr>` : ""}</tbody></table>
-          <div class="liens">${b.fiche ? `<a class="btn discret" href="${e(b.fiche)}" download="${e(b.fiche_nom || "Fiche du bien.pdf")}" target="_blank" rel="noopener">${ICONES.pdf}Fiche du bien (PDF)</a>` : ""}${b.reference ? `<span class="ref">Référence ${e(b.reference)}</span>` : ""}</div></div>
+          <div class="liens">${b.fiche ? `<button type="button" class="btn discret" data-fiche="${e(b.fiche)}" data-fiche-nom="${e(b.fiche_nom || `MOSAIC - Fiche du bien${b.reference ? " " + b.reference : ""}.pdf`)}">${ICONES.pdf}<span>Fiche du bien (PDF)</span></button>` : ""}${b.reference ? `<span class="ref">Référence ${e(b.reference)}</span>` : ""}</div></div>
         <div class="c-caract">${(b.caracteristiques || []).length ? `<h3 class="sec"><span class="losange"></span>Caractéristiques</h3><table><tbody>${b.caracteristiques.map((x) => `<tr><td>${e(x.k)}</td><td class="v">${e(x.v)}</td></tr>`).join("")}</tbody></table>` : ""}</div>
         <div class="c-situ">${b.carte ? `<h3 class="sec"><span class="losange"></span>Situation</h3><div class="carte"><img src="${e(b.carte)}" alt="Zone approximative du bien" loading="lazy"><p class="legende">Zone approximative${b.accroche ? " · " + e(b.accroche) : ""} · l'adresse exacte vous est communiquée une fois la visite confirmée</p></div>` : ""}</div>
       </div>
@@ -590,11 +590,11 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   vis.addEventListener("touchcancel", lacher);
 
   async function demarrer() {
-    if (!/^[A-Za-z0-9_-]{20,40}$/.test(jeton)) return message("Lien incomplet", "Ce lien n'est pas complet. Ouvrez-le directement depuis le mail de votre consultant MOSAIC.");
+    if (!/^[A-Za-z0-9_-]{20,40}$/.test(jeton)) return message("Lien incomplet", "Ce lien n'est pas complet. Ouvrez-le directement depuis le mail de votre consultant Mosaic.");
     let s;
     try { s = await rpc("selection_publique", { p_jeton: jeton }); }
     catch (err) { return message("Sélection indisponible", e(err.message)); }
-    if (s.introuvable) return message("Lien inconnu", "Ce lien ne correspond à aucune sélection. Ouvrez-le directement depuis le mail de votre consultant MOSAIC.");
+    if (s.introuvable) return message("Lien inconnu", "Ce lien ne correspond à aucune sélection. Ouvrez-le directement depuis le mail de votre consultant Mosaic.");
     feminin(s.conseiller);
     if (s.expire) return message("Cette sélection n'est plus en ligne", "Elle était valable 15 jours. Votre consultant peut vous en préparer une nouvelle, avec les biens disponibles aujourd'hui.", s.conseiller);
     const c = s.conseiller || {}, biens = s.contenu?.biens || [], reponses = s.reponses || [], visites = s.visites || [];
@@ -626,11 +626,11 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
         <div class="titre-section"><div><div class="lbl">Et ensuite ?</div><h2>Comment ça se passe</h2></div></div>
         <ol><li><b>Vous nous dites</b><p>« Je veux visiter » : vous choisissez un créneau, du lundi au samedi. « Rappelez-moi » : votre consultant vous appelle.</p></li>
           <li><b>Nous visitons ensemble</b><p>Votre consultant confirme la visite par mail ; vous signez en ligne votre bon de visite et l'adresse exacte s'affiche. Un rappel vous est envoyé la veille.</p></li>
-          <li><b>Nous vous accompagnons</b><p>Négociation des conditions, montage du dossier : MOSAIC vous assiste jusqu'à la signature.</p></li></ol>
+          <li><b>Nous vous accompagnons</b><p>Négociation des conditions, montage du dossier : Mosaic vous assiste jusqu'à la signature.</p></li></ol>
       </div></section>
       <section class="agence"><div class="dedans">
-        <div><div class="lbl">Qui sommes-nous</div><h2>MOSAIC, l'immobilier d'entreprise sur la Côte d'Azur</h2>
-          <p>Bureaux, locaux d'activité, entrepôts, commerces : MOSAIC accompagne les entreprises pour louer, acheter ou vendre leurs locaux. Chaque bien de cette sélection a été choisi pour votre recherche, et votre consultant reste votre seul interlocuteur, de la première visite jusqu'à la signature.</p>
+        <div><div class="lbl">Qui sommes-nous</div><h2>Mosaic, l'immobilier d'entreprise sur la Côte d'Azur</h2>
+          <p>Bureaux, locaux d'activité, entrepôts, commerces : Mosaic accompagne les entreprises pour louer, acheter ou vendre leurs locaux. Chaque bien de cette sélection a été choisi pour votre recherche, et votre consultant reste votre seul interlocuteur, de la première visite jusqu'à la signature.</p>
           <div class="metiers"><span>Location</span><span>Vente</span><span>Bureaux</span><span>Locaux d'activité</span><span>Entrepôts</span><span>Commerces</span></div></div>
         ${blocConseiller(c)}
       </div></section>`;
@@ -761,12 +761,12 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
         <span class="bv-oui-non" role="radiogroup"><label><input type="radio" name="autre_${i}" value="non">Non</label><label><input type="radio" name="autre_${i}" value="oui">Oui</label></span></div>`}</div>`;
   }
   async function pageBon() {
-    if (!/^[A-Za-z0-9_-]{20,40}$/.test(jetonBon)) return message("Lien incomplet", "Ce lien n'est pas complet. Ouvrez-le directement depuis le mail de votre consultant MOSAIC.");
+    if (!/^[A-Za-z0-9_-]{20,40}$/.test(jetonBon)) return message("Lien incomplet", "Ce lien n'est pas complet. Ouvrez-le directement depuis le mail de votre consultant Mosaic.");
     let x;
     try { x = await rpc("bon_public", { p_jeton: jetonBon }); }
     catch (err) { return message("Bon de visite indisponible", e(err.message)); }
-    if (x.introuvable) return message("Lien inconnu", "Ce lien ne correspond à aucun bon de visite. Ouvrez-le directement depuis le mail de votre consultant MOSAIC.");
-    if (x.annule) return message("Ce bon de visite n'est plus valable", "Votre consultant MOSAIC vous enverra un nouveau lien si besoin.");
+    if (x.introuvable) return message("Lien inconnu", "Ce lien ne correspond à aucun bon de visite. Ouvrez-le directement depuis le mail de votre consultant Mosaic.");
+    if (x.annule) return message("Ce bon de visite n'est plus valable", "Votre consultant Mosaic vous enverra un nouveau lien si besoin.");
     // Tournée : les autres bons du même jour se signent en même temps
     const bons = [x];
     for (const j of x.autres || []) { try { const y = await rpc("bon_public", { p_jeton: j }); if (y.statut === "a_signer") bons.push({ ...y, jeton: j }); } catch (err) { /* ce bon reste à signer depuis son propre lien */ } }
@@ -794,7 +794,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
       return;
     }
 
-    page.innerHTML = `${tete(plusieurs ? `Vos ${bons.length} bons de visite` : "Votre bon de visite", `Avant la visite, merci de confirmer que MOSAIC vous présente ${plusieurs ? "ces biens" : "ce bien"}. L'adresse exacte s'affiche dès la signature. Une minute suffit.`)}
+    page.innerHTML = `${tete(plusieurs ? `Vos ${bons.length} bons de visite` : "Votre bon de visite", `Avant la visite, merci de confirmer que Mosaic vous présente ${plusieurs ? "ces biens" : "ce bien"}. L'adresse exacte s'affiche dès la signature. Une minute suffit.`)}
       <div class="bv">
         <div class="bv-bloc"><h2><span class="losange"></span>${plusieurs ? "Les biens présentés" : "Le bien présenté"}</h2>${bons.map((b, i) => carteBon(b, i, false)).join("")}</div>
         <div class="bv-bloc"><h2><span class="losange"></span>Votre société</h2>
@@ -901,8 +901,44 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     });
   }
 
+  // Fiche PDF du bien (16/12/2026, demande de Joseph : jamais d'adresse technique sous les yeux du client) : le fichier est
+  // récupéré par la page puis enregistré sous son nom « MOSAIC - Fiche du bien … .pdf », sans lien vers le serveur de fichiers.
+  document.addEventListener("click", async (ev) => {
+    const bt = ev.target.closest("[data-fiche]");
+    if (!bt || bt.disabled) return;
+    const txt = bt.querySelector("span"), avant = txt.textContent;
+    bt.disabled = true; txt.textContent = "Téléchargement…";
+    try {
+      const r = await fetch(bt.dataset.fiche);
+      if (!r.ok) throw new Error();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([await r.blob()], { type: "application/pdf" }));
+      a.download = bt.dataset.ficheNom || "MOSAIC - Fiche du bien.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      txt.textContent = avant;
+    } catch (_e) { txt.textContent = "Fiche indisponible, réessayez"; }
+    bt.disabled = false;
+  });
+
+  // Téléchargement du logiciel par un nouvel agent (lien du mail de bienvenue, 16/12/2026) : ?telecharger=<code>&os=mac|windows.
+  // La page demande au serveur un lien temporaire puis lance le téléchargement : l'agent reste sur l'adresse Mosaic.
+  async function pageTelechargement(code, os) {
+    const nomOs = os === "windows" ? "Windows" : "Mac";
+    message("Mosaic Center", `Préparation du téléchargement pour ${nomOs}…`);
+    let j = {};
+    try {
+      const r = await fetch(`${C.supabaseUrl}/functions/v1/telechargement?j=${encodeURIComponent(code)}&os=${encodeURIComponent(os)}&format=json`);
+      j = await r.json();
+    } catch (_e) { j = { erreur: "Le téléchargement est momentanément indisponible. Réessayez dans quelques minutes." }; }
+    if (!j.lien) return message("Téléchargement impossible", e(j.erreur || "Ce lien de téléchargement n'est plus valable. Demandez un nouveau lien à la direction de Mosaic (04 93 48 27 09)."));
+    location.href = j.lien;
+    message("Téléchargement lancé", `Le logiciel Mosaic Center pour ${nomOs} est en cours de téléchargement. Ouvrez ensuite le fichier reçu dans vos Téléchargements et suivez le guide du mail de bienvenue.<br><br><a class="btn plein" href="${e(location.href)}">Relancer le téléchargement</a>`);
+  }
+
+  if (params.get("telecharger")) pageTelechargement(params.get("telecharger"), params.get("os") === "windows" ? "windows" : "mac");
+  else if (jetonBon) pageBon();
   // Lien « Choisir un créneau de visite » du mail (…&visite=1) : la page s'ouvre sur les créneaux du bien
-  if (jetonBon) pageBon();
   else demarrer().then(() => {
     const n = Number(new URLSearchParams(location.search).get("visite") || 0);
     const b = n && document.querySelector(`#bien-${n} [data-reponse="visite"]`);
