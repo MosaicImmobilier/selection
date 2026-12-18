@@ -925,6 +925,9 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   // La page demande au serveur un lien temporaire puis lance le téléchargement : l'agent reste sur l'adresse Mosaic.
   async function pageTelechargement(code, os) {
     const nomOs = os === "windows" ? "Windows" : "Mac";
+    // Page d'un agent, pas d'un client : la phrase sur les adresses des biens et les documents non contractuels n'a rien à y faire
+    // (Joseph, 18/12/2026). Les mentions légales de la société restent.
+    document.querySelector("footer .note")?.remove();
     message("Mosaic Center", `Préparation du téléchargement pour ${nomOs}…`);
     let j = {};
     try {
