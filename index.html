@@ -325,6 +325,15 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
 /* Bon de visite (1.25.0) : page ?bon=… signée par le client avant la visite (ou sur le téléphone du consultant, sur place) */
 .bv { max-width: 860px; margin: 0 auto; padding: 0 24px 72px; }
 .bv-bloc { margin-top: 36px; }
+/* Carte du consultant sur la page du bon (Joseph, 20/12/2026) : comme en bas de la fiche d'un bien du site, photo puis coordonnées */
+.bv-consultant { margin-top: 18px; border: 1px solid var(--carte); background: #fff; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bv-consultant .photo { width: 112px; height: 112px; overflow: hidden; background: var(--tuile); color: var(--bleu); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 30px; margin-bottom: 14px; }
+.bv-consultant .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bv-consultant .nom { font-weight: 700; font-size: 20px; color: var(--bleu); }
+.bv-consultant .fonction { color: var(--gris); font-size: 15px; margin-top: 2px; }
+.bv-consultant .coord { display: grid; gap: 8px; margin-top: 16px; justify-items: center; }
+.bv-consultant .coord a { display: inline-flex; align-items: center; gap: 8px; color: var(--bleu); font-weight: 700; font-size: 15px; text-decoration: none; overflow-wrap: anywhere; }
+.bv-consultant .coord svg { width: 16px; height: 16px; flex: none; color: var(--bleu); }
 .bv-bloc > h2 { font-weight: 700; font-size: 22px; padding-bottom: 10px; border-bottom: 1px solid var(--filet); display: flex; align-items: center; gap: 10px; }
 .bv-bien { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 18px 20px; background: var(--tuile); margin-top: 14px; border-left: 3px solid var(--accent); }
 .bv-bien h3 { font-weight: 700; font-size: 19px; line-height: 1.25; }
@@ -444,6 +453,11 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
       <div class="ident">${/^https:\/\//.test(c.photo || "") ? `<img class="portrait" src="${e(c.photo)}" alt="">` : `<div class="initiales">${e(initiales(c.nom))}</div>`}<div><div class="nom">${e(c.nom)}</div></div></div>
       <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div>
       <div class="boutons">${c.telephone ? `<a class="btn accent" href="${telLien(c.telephone)}">${ICONES.tel}Appeler</a>` : ""}${c.email ? `<a class="btn clair" href="mailto:${e(c.email)}">${ICONES.mail}Écrire</a>` : ""}</div></div>` : "";
+  // Page du bon : carte claire du consultant avec sa photo (ou ses initiales), sa fonction et ses coordonnées
+  const carteConsultant = (c) => c && c.nom ? `<h2><span class="losange"></span>${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"}</h2>
+      <div class="bv-consultant"><div class="photo">${/^https:\/\//.test(c.photo || "") ? `<img src="${e(c.photo)}" alt="${e(c.nom)}">` : e(initiales(c.nom))}</div>
+      <div class="nom">${e(c.nom)}</div><div class="fonction">${e(c.fonction || (c.civilite === "Mme" ? "Consultante Mosaic" : "Consultant Mosaic"))}</div>
+      <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div></div>` : "";
   function message(titre, texte, c) {
     document.title = `${titre} · Mosaic Immobilier`;
     document.body.classList.add("defile");
@@ -771,7 +785,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     const bons = [x];
     for (const j of x.autres || []) { try { const y = await rpc("bon_public", { p_jeton: j }); if (y.statut === "a_signer") bons.push({ ...y, jeton: j }); } catch (err) { /* ce bon reste à signer depuis son propre lien */ } }
     bons[0].jeton = jetonBon;
-    const c = x.contenu?.conseiller || {}, vi = x.contenu?.visiteur || {};
+    const c = { ...(x.contenu?.conseiller || {}), ...(x.consultant || {}) }, vi = x.contenu?.visiteur || {};
     feminin(c);
     if (c.telephone) document.getElementById("tel_haut").href = telLien(c.telephone);
     if (c.nom) document.getElementById("qui_haut").innerHTML = `Votre consultant<b>${e(c.nom)}</b>`;
@@ -790,7 +804,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
       page.innerHTML = `${tete("Votre bon de visite est signé", `Bon ${e(x.reference)}, signé le ${e(date(x.signe_le))}${x.signataire?.nom ? ` par ${e(x.signataire.nom)}` : ""}.`)}
         <div class="bv"><div class="bv-signe">${CHECK}<div><b>Merci, c'est signé.</b><span>Une copie du bon vous est envoyée par mail. Votre consultant vous retrouvera sur place.</span></div></div>
         <div class="bv-bloc"><h2><span class="losange"></span>Le bien</h2>${carteBon(x, 0, true)}</div>
-        <div class="bv-bloc">${blocConseiller(c)}</div></div>`;
+        <div class="bv-bloc">${carteConsultant(c)}</div></div>`;
       return;
     }
 
@@ -812,7 +826,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
           <label class="bv-accord"><input type="checkbox" id="bv_accepte"><span>J'ai lu et j'accepte l'engagement ci-dessus, au nom de la société ${e(vi.societe)}.</span></label>
           <p class="bv-preuve">Une copie du bon signé vous est envoyée par mail.</p>
           <div class="bv-valider"><button type="button" class="btn accent" id="bv_signer">${plusieurs ? `Signer les ${bons.length} bons de visite` : "Signer le bon de visite"}</button><span class="bv-erreur" id="bv_erreur" role="alert"></span></div></div>
-        <div class="bv-bloc">${blocConseiller(c)}</div>
+        <div class="bv-bloc">${carteConsultant(c)}</div>
       </div>`;
 
     // Forme juridique : liste aux couleurs MOSAIC sur ordinateur (souris ou clavier) ; la liste du système reste derrière et garde la valeur
@@ -888,7 +902,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
       page.innerHTML = `${tete(plusieurs ? "Vos bons de visite sont signés" : "Votre bon de visite est signé", "Merci ! Voici l'adresse exacte. Une copie du bon signé vous est envoyée par mail.")}
         <div class="bv"><div class="bv-signe">${CHECK}<div><b>Merci, c'est signé.</b><span>${signes.map((y) => `Bon ${e(y.reference)}`).join(", ")}. Votre consultant vous retrouvera sur place.</span></div></div>
         <div class="bv-bloc"><h2><span class="losange"></span>${plusieurs ? "Les biens" : "Le bien"}</h2>${signes.map((y, i) => carteBon(y, i, true)).join("")}</div>
-        <div class="bv-bloc">${blocConseiller(c)}</div></div>`;
+        <div class="bv-bloc">${carteConsultant(c)}</div></div>`;
       note("");
       scrollTo(0, 0);
     };
