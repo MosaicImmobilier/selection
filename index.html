@@ -429,6 +429,9 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     horloge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12 2.51a9.49 9.49 0 1 0 0 18.98 9.49 9.49 0 1 0 0-18.98z"/><path d="M12 6.73v5.27h4.22"/></svg>',
     photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" width="16" height="16"><path d="M2.5 4.08h19v15.84H2.5z"/><path d="M5.67 19.92l4.75-6.34 2.37 3.17 1.58-2.11 3.96 5.28"/><path d="M16.75 6.74l1.37 1.83-1.37 1.83-1.37-1.83z"/></svg>',
   };
+  // Bon de visite sur sa propre adresse (Joseph, 21/12/2026) : depuis le mini-site en ligne, « Signer mon bon de visite » ouvre
+  // visite.mosaicimmobilier.com (même page). Ailleurs (essais, autre adresse), le lien reste sur place.
+  const ADRESSE_BON = location.hostname === "selection.mosaicimmobilier.com" ? "https://visite.mosaicimmobilier.com/" : "";
   // Seules les fonctions publiques de la base sont appelées (sélection, réponse, créneaux, demande de visite, horaire accepté, annulation), avec le code du lien ; aucune table n'est lisible
   async function rpc(nom, corps) {
     const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/${nom}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey, Authorization: `Bearer ${C.supabaseAnonKey}` }, body: JSON.stringify(corps) });
@@ -485,7 +488,7 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     if (v.statut === "demande" && !v.expiree) return ["attente", `<b>Visite demandée ${e(quandDe(v.debut))}</b><small>En attente de confirmation : votre consultant vérifie avec le propriétaire, puis vous confirme la visite par mail.</small>${annuler}`];
     if (v.statut === "demande") return ["ko", `<b>Votre demande ${e(quandDe(v.debut))} n'a pas pu être confirmée à temps</b><small>Votre consultant vous recontacte. Vous pouvez aussi choisir un autre créneau.</small>`];
     if (v.statut === "confirme" && v.bon && !v.bon_signe && !v.adresse) return ["ok", `<b>Visite confirmée ${e(quandDe(v.debut))}</b><small>Avant la visite, signez votre bon de visite en ligne : l'adresse exacte s'affiche dès la signature. Un empêchement ? Annulez, puis choisissez un autre créneau.</small>
-      <span class="choix-horaire"><a class="btn accent petit lien-bon" href="?bon=${encodeURIComponent(v.bon)}">Signer mon bon de visite</a>${annuler}</span>`];
+      <span class="choix-horaire"><a class="btn accent petit lien-bon" href="${ADRESSE_BON}?bon=${encodeURIComponent(v.bon)}">Signer mon bon de visite</a>${annuler}</span>`];
     if (v.statut === "confirme") return ["ok", `<b>Visite confirmée ${e(quandDe(v.debut))}</b><small>${v.adresse ? `Rendez-vous au ${e(v.adresse)}.` : "L'adresse exacte vous est envoyée par mail avant la visite."} Un empêchement ? Annulez, puis choisissez un autre créneau.</small>${annuler}`];
     if (v.statut === "effectue") return ["ok", `<b>Visite faite ${e(quandDe(v.debut))}</b><small>Merci ! Votre consultant revient vers vous.</small>`];
     return ["ko", `<b>La visite ${e(quandDe(v.debut))} est annulée</b><small>Choisissez un autre créneau, ou appelez votre consultant.</small>`];
@@ -781,6 +784,8 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
     catch (err) { return message("Bon de visite indisponible", e(err.message)); }
     if (x.introuvable) return message("Lien inconnu", "Ce lien ne correspond à aucun bon de visite. Ouvrez-le directement depuis le mail de votre consultant Mosaic.");
     if (x.annule) return message("Ce bon de visite n'est plus valable", "Votre consultant Mosaic vous enverra un nouveau lien si besoin.");
+    // 1.153.4 (Joseph, 21/12/2026) : 7 jours après la visite, la page ne montre plus ni le bien ni l'adresse
+    if (x.ferme) return message("Bon de visite signé", `Bon ${e(x.reference || "")}${x.signe_le ? `, signé le ${e(date(x.signe_le))}` : ""}. La visite est passée : cette page est maintenant fermée. Une copie du bon vous a été envoyée par mail. Pour toute question, contactez votre consultant Mosaic.`);
     // Tournée : les autres bons du même jour se signent en même temps
     const bons = [x];
     for (const j of x.autres || []) { try { const y = await rpc("bon_public", { p_jeton: j }); if (y.statut === "a_signer") bons.push({ ...y, jeton: j }); } catch (err) { /* ce bon reste à signer depuis son propre lien */ } }
