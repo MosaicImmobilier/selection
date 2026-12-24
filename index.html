@@ -366,7 +366,14 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
 .bv-sig .vide[hidden] { display: none; }
 .bv-sig .effacer { position: absolute; right: 8px; top: 8px; font: inherit; font-size: 13px; background: #fff; border: 1px solid var(--filet); color: var(--gris); padding: 5px 10px; cursor: pointer; }
 .bv-accord { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; cursor: pointer; }
-.bv-accord input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--bleu); flex: none; }
+/* Case à cocher Mosaic, la même partout (site, logiciel, mini-site, bon de visite, espace client ; Joseph, 24/12/2026) : modèle site/sources/css/mosaic.css */
+input[type="checkbox"] { -webkit-appearance: none; appearance: none; margin: 0; border-radius: 0; width: 18px; height: 18px; flex: none; border: 1.5px solid var(--filet); background: #fff; cursor: pointer; display: inline-grid; place-content: center; transition: background .15s, border-color .15s; }
+input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
+input[type="checkbox"]:checked { background: var(--bleu); border-color: var(--bleu); }
+input[type="checkbox"]:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+.bv-accord input { margin-top: 2px; }
 .bv-preuve { margin-top: 10px; font-size: 13px; color: var(--gris); }
 .bv-valider { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .bv-valider .btn { min-width: 260px; }
