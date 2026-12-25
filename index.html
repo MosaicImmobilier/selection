@@ -21,6 +21,8 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 @font-face { font-family: "Figtree"; font-weight: 551 650; font-display: swap; src: url("Figtree-SemiBold.ttf") format("truetype"); }
 @font-face { font-family: "Figtree"; font-weight: 651 900; font-display: swap; src: url("Figtree-Bold.ttf") format("truetype"); }
 body { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; font-weight: 400; color: var(--bleu); background: #fff; line-height: 1.5; }
+/* Trame commune des 3 pages clients (sélection, visite, espace ; Joseph, 25/12/2026) : le pied reste en bas de l'écran même sur une page courte */
+body { min-height: 100vh; display: flex; flex-direction: column; } body > main { flex: 1 0 auto; } body > footer { margin-top: auto; }
 b, strong { font-weight: 700; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -190,16 +192,6 @@ td.v { color: var(--bleu); font-weight: 700; padding-left: 12px; text-align: rig
 .agence p { color: var(--gris); margin-top: 14px; font-size: 16px; line-height: 1.65; }
 .agence .metiers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .agence .metiers span { border: 1px solid var(--filet); padding: 6px 12px; font-size: 13px; font-weight: 700; }
-.conseiller { background: var(--nuit); color: #fff; padding: 30px 30px 28px; position: relative; overflow: hidden; }
-.conseiller .losange-fond { position: absolute; right: -40px; bottom: -60px; width: 190px; opacity: .2; }
-.conseiller .ident { display: flex; align-items: center; gap: 16px; margin-top: 14px; position: relative; }
-.conseiller .initiales { width: 64px; height: 64px; flex: none; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.conseiller .portrait { width: 72px; height: 72px; flex: none; object-fit: cover; display: block; }
-.conseiller .nom { font-weight: 700; font-size: 22px; line-height: 1.2; }
-.conseiller .coord { margin-top: 20px; display: grid; gap: 8px; position: relative; }
-.conseiller .coord a { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; }
-.conseiller .coord svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
-.conseiller .boutons { margin-top: 22px; position: relative; }
 
 /* Pied de page */
 footer { background: var(--nuit); color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.7; }
@@ -225,7 +217,8 @@ footer .note { color: rgba(255,255,255,.8); margin-bottom: 10px; }
 .message { max-width: 640px; margin: 0 auto; padding: 90px 24px; text-align: center; }
 .message h1 { font-weight: 700; font-size: 30px; }
 .message p { color: var(--gris); margin-top: 12px; font-size: 16px; }
-.message .conseiller { text-align: left; margin-top: 34px; }
+.message .bv-consultant { margin-top: 34px; }
+.agence .bv-consultant { margin-top: 0; }
 .chargement { text-align: center; color: var(--gris); padding: 120px 0; }
 
 @media (max-width: 1000px) {
@@ -256,10 +249,9 @@ footer .note { color: rgba(255,255,255,.8); margin-bottom: 10px; }
   .puces { grid-template-columns: 1fr; }
   .encart { padding: 18px 16px; }
   .reponse { margin-left: -16px; margin-right: -16px; } .reponse .dedans-r { padding: 26px 16px; }
-  .reponse .boutons, .conseiller .boutons { width: 100%; } .reponse .boutons .btn, .conseiller .boutons .btn { flex: 1 1 100%; }
+  .reponse .boutons { width: 100%; } .reponse .boutons .btn { flex: 1 1 100%; }
   .etapes { padding: 44px 0; margin-top: 56px; }
   .agence { padding: 48px 0; }
-  .conseiller { padding: 24px 18px; }
 }
 /* Proposition C : comme les documents MOSAIC (fiche du bien, avis de valeur) : page blanche, carré bleu en haut à droite,
    trame de points, barre bleu vif sur le bord, grand logo, tuiles, bandeau du consultant, filet au losange en pied */
@@ -320,10 +312,12 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
   .doc .surtitre { margin-top: 40px; font-size: 12px; } .doc h1 { font-size: 34px; } .doc .sous { font-size: 16px; }
   .doc .tuiles-doc div { padding: 12px 14px; } .doc .tuiles-doc b { font-size: 18px; }
   .doc .bandeau { margin-left: -16px; margin-right: -16px; padding: 22px 16px; } .doc .bandeau .boutons, .doc .bandeau .btn { width: 100%; }
-  body.da .bien h2 { font-size: 26px; } body.da h3.sec { font-size: 20px; }
+  body.da .bien h2 { font-size: 26px; } body.da h3.sec, .bv-bloc > h2 { font-size: 20px; }
 }
 /* Bon de visite (1.25.0) : page ?bon=… signée par le client avant la visite (ou sur le téléphone du consultant, sur place) */
-.bv { max-width: 860px; margin: 0 auto; padding: 0 24px 72px; }
+/* Colonne du bon et de l'espace client : même bord gauche que le logo et le titre du document (trame commune, 25/12/2026) */
+.bv, .ep { max-width: var(--large); margin: 0 auto; padding: 0 24px 72px; }
+.bv > *, .ep > * { max-width: 812px; }
 .bv-bloc { margin-top: 36px; }
 /* Carte du consultant sur la page du bon (Joseph, 20/12/2026) : comme en bas de la fiche d'un bien du site, photo puis coordonnées */
 .bv-consultant { margin-top: 18px; border: 1px solid var(--carte); background: #fff; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -334,7 +328,9 @@ footer .filet { display: none; } body.da footer .filet { display: block; }
 .bv-consultant .coord { display: grid; gap: 8px; margin-top: 16px; justify-items: center; }
 .bv-consultant .coord a { display: inline-flex; align-items: center; gap: 8px; color: var(--bleu); font-weight: 700; font-size: 15px; text-decoration: none; overflow-wrap: anywhere; }
 .bv-consultant .coord svg { width: 16px; height: 16px; flex: none; color: var(--bleu); }
-.bv-bloc > h2 { font-weight: 700; font-size: 22px; padding-bottom: 10px; border-bottom: 1px solid var(--filet); display: flex; align-items: center; gap: 10px; }
+.bv-bloc > h2 { font-weight: 700; font-size: 24px; padding-bottom: 10px; border-bottom: 1px solid var(--filet); display: flex; align-items: center; gap: 10px; }
+/* Intertitres : le même modèle que la sélection (h3.sec), sans losange */
+body.da .bv-bloc > h2 .losange { display: none; }
 .bv-bien { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 18px 20px; background: var(--tuile); margin-top: 14px; border-left: 3px solid var(--accent); }
 .bv-bien h3 { font-weight: 700; font-size: 19px; line-height: 1.25; }
 .bv-bien .sous { color: var(--gris); font-size: 15px; }
@@ -384,7 +380,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .bv-signe span { color: var(--bleu); font-size: 15px; }
 .visite-etat .lien-bon { display: inline-flex; margin-top: 10px; }
 @media (max-width: 640px) {
-  .bv { padding: 0 16px 56px; } .bv-champs { grid-template-columns: 1fr; }
+  .bv, .ep { padding: 0 16px 56px; } .bv-champs { grid-template-columns: 1fr; }
   .bv-bien { grid-template-columns: 1fr; } .bv-bien .prix { text-align: left; }
   .bv-valider .btn { width: 100%; min-width: 0; }
 }
@@ -405,7 +401,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 <footer><div class="dedans"><div class="filet"><i></i></div>
   <div class="ligne"><img src="logo_mosaic_blanc.png" alt="Mosaic Immobilier"><a class="site" href="https://www.mosaicimmobilier.com" target="_blank" rel="noopener">www.mosaicimmobilier.com</a></div>
   <p class="note"><span id="note_adresse">Les adresses exactes vous sont communiquées pour chaque visite confirmée.</span> Documents non contractuels, établis d'après les informations des propriétaires ; surfaces et conditions à confirmer avant toute signature.</p>
-  Mosaic Immobilier · SAS au capital de 1 500 € · 57 avenue Docteur Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes<br>
+  Mosaic Immobilier · SAS au capital de 1 500 € · 57 av. du Dr Raymond Picaud, 06400 Cannes · 04 93 48 27 09 · contact@mosaicimmobilier.com · SIREN 992 079 053 · RCS Cannes<br>
   Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 0605 2025 000 000 187 délivrée par la CCI Nice Côte d'Azur · Titulaire ne recevant ni fonds, ni effets, ni valeurs<br>
   Garantie financière et assurance RCP : GALIAN-SMABTP, n° GF0000012169 · Barème d'honoraires sur www.mosaicimmobilier.com
 </div></footer>
@@ -458,16 +454,13 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
     } };
   const feminin = (c) => { FEM = c?.civilite === "Mme"; accorderPage(); };
   new MutationObserver(accorderPage).observe(document.body, { childList: true, subtree: true, characterData: true });
-  const blocConseiller = (c) => c && c.nom ? `<div class="conseiller"><img class="losange-fond" src="losange.png" alt="">
-      <div class="lbl">${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"} Mosaic</div>
-      <div class="ident">${/^https:\/\//.test(c.photo || "") ? `<img class="portrait" src="${e(c.photo)}" alt="">` : `<div class="initiales">${e(initiales(c.nom))}</div>`}<div><div class="nom">${e(c.nom)}</div></div></div>
-      <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div>
-      <div class="boutons">${c.telephone ? `<a class="btn accent" href="${telLien(c.telephone)}">${ICONES.tel}Appeler</a>` : ""}${c.email ? `<a class="btn clair" href="mailto:${e(c.email)}">${ICONES.mail}Écrire</a>` : ""}</div></div>` : "";
-  // Page du bon : carte claire du consultant avec sa photo (ou ses initiales), sa fonction et ses coordonnées
-  const carteConsultant = (c) => c && c.nom ? `<h2><span class="losange"></span>${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"}</h2>
-      <div class="bv-consultant"><div class="photo">${/^https:\/\//.test(c.photo || "") ? `<img src="${e(c.photo)}" alt="${e(c.nom)}">` : e(initiales(c.nom))}</div>
+  // Carte du consultant, la même sur les 3 pages clients (sélection, bon de visite, espace client) : photo ou initiales, nom,
+  // fonction, téléphone et mail (carte claire choisie par Joseph le 20/12/2026, reprise partout le 25/12/2026)
+  const blocConseiller = (c) => c && c.nom ? `<div class="bv-consultant"><div class="photo">${/^https:\/\//.test(c.photo || "") ? `<img src="${e(c.photo)}" alt="${e(c.nom)}">` : e(initiales(c.nom))}</div>
       <div class="nom">${e(c.nom)}</div><div class="fonction">${e(c.fonction || (c.civilite === "Mme" ? "Consultante Mosaic" : "Consultant Mosaic"))}</div>
       <div class="coord">${c.telephone ? `<a href="${telLien(c.telephone)}">${ICONES.tel}${e(c.telephone)}</a>` : ""}${c.email ? `<a href="mailto:${e(c.email)}">${ICONES.mail}${e(c.email)}</a>` : ""}</div></div>` : "";
+  // Page du bon : carte claire du consultant avec sa photo (ou ses initiales), sa fonction et ses coordonnées
+  const carteConsultant = (c) => c && c.nom ? `<h2><span class="losange"></span>${c.civilite === "Mme" ? "Votre consultante" : "Votre consultant"}</h2>${blocConseiller(c)}` : "";
   function message(titre, texte, c) {
     document.title = `${titre} · Mosaic Immobilier`;
     document.body.classList.add("defile");
@@ -653,7 +646,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
           <li><b>Nous vous accompagnons</b><p>Négociation des conditions, montage du dossier : Mosaic vous assiste jusqu'à la signature.</p></li></ol>
       </div></section>
       <section class="agence"><div class="dedans">
-        <div><div class="lbl">Qui sommes-nous</div><h2>Mosaic, l'immobilier d'entreprise sur la Côte d'Azur</h2>
+        <div><div class="lbl">Qui sommes-nous</div><h2>Mosaic, l'immobilier d'entreprise dans les Alpes-Maritimes et le Var</h2>
           <p>Bureaux, locaux d'activité, entrepôts, commerces : Mosaic accompagne les entreprises pour louer, acheter ou vendre leurs locaux. Chaque bien de cette sélection a été choisi pour votre recherche, et votre consultant reste votre seul interlocuteur, de la première visite jusqu'à la signature.</p>
           <div class="metiers"><span>Location</span><span>Vente</span><span>Bureaux</span><span>Locaux d'activité</span><span>Entrepôts</span><span>Commerces</span></div></div>
         ${blocConseiller(c)}
