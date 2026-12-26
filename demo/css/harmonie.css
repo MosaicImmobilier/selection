@@ -1,0 +1,134 @@
+/* Harmonie 1.97.0 : corrections de la critique design du 24/11/2026 et liaison visuelle avec le site internet.
+   Mêmes règles que le site (site/sources/css/mosaic.css, audit du 22/11) : le bleu clair #009FE2 ne sert plus aux petits
+   textes sur fond clair (contraste 3,0 pour 1) ; il reste aux filets, traits, icônes, fonds et repères. Petits intertitres
+   en #003269 précédés du trait bleu clair, liens en #003269, gris #4A5A75, cases blanches à filet #C9D3E0, focus bleu clair.
+   Chargé après embellissement.css et avant telephone.css. */
+
+:root { --sur: var(--bleu); --sur-nuit: #7FD0F5; --teinte-accent: #EAF7FD; --teinte-attente: #FBF3E4; --teinte-ok: #E8F3EC; }
+
+/* ---------- 1. Menu de gauche : tout tient sur un écran de portable ---------- */
+.nav { padding: 16px 0 12px; min-height: 0; }
+.nav-logo { width: 136px; margin: 4px 22px 16px; }
+.nav-recherche { margin: 0 16px 8px; padding: 8px 10px 8px 12px; }
+.nav nav { gap: 0; overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+.nav nav a { padding: 8px 22px; font-size: 14px; }
+.nav-groupe { gap: 0; }
+.nav-groupe-titre { margin: 4px 0 0; padding: 8px 22px 8px 19px; font-size: 12px; background: transparent; border-left-color: transparent; }
+.nav-groupe-titre:hover { background: var(--tuile); }
+.nav-groupe.ouvert .nav-groupe-titre { background: var(--tuile); border-left-color: var(--bleu); }
+.nav-groupe-liens a { padding-left: 30px !important; }
+.nav-bas { padding: 12px 22px 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 6px; }
+.nav-bas .moi, .nav-bas #btn-role, .nav-bas .direct, .nav-bas .version { flex-basis: 100%; }
+.nav-bas .lien { font-size: 13px; }
+.version { font-size: 12px; }
+
+/* ---------- 2. Liens et petits intertitres : comme sur le site ---------- */
+a, .lien { color: var(--bleu); }
+.lien:hover, .contenu a:not(.btn):not(.carte):not(.action):not(.puce):not(.retour):hover { color: var(--accent); }
+.surtitre, .lbl, .chiffres-bien .lbl, .gest-carte > .lbl, .prochaine.a-faire .surtitre, .stat .lbl { color: var(--sur); }
+.chiffres-bien .lbl, .gest-carte > .lbl { font-size: 12px; }
+/* Surtitre de chaque écran : le trait bleu clair du site devant (« — VOTRE RECHERCHE ») */
+.entete .surtitre { display: flex; align-items: center; gap: 12px; letter-spacing: .18em; }
+.entete .surtitre::before { content: ""; width: 28px; height: 3px; background: var(--accent); flex: none; }
+/* Sur fond bleu MOSAIC : le bleu clair éclairci du site */
+.plein, .plein-stat, .df-argent, .av-taux, .acc-cons, .ac-onglet.actif { --sur: var(--sur-nuit); }
+.plein .lbl, .df-argent .lbl, .acc-cons .lbl { color: var(--sur-nuit); }
+
+/* Champs : même focus que les formulaires du site (filet bleu clair et halo léger) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 159, 226, .18); outline: none; }
+/* Menus déroulants fermés : le chevron fin MOSAIC au lieu de la flèche noire du système */
+select:not([multiple]):not([size]) { -webkit-appearance: none; appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003269' stroke-width='1.8' stroke-linecap='butt' stroke-linejoin='miter' stroke-miterlimit='8'%3E%3Cpath d='M6 8l6 8 6-8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px; }
+select:not([multiple]):not([size]).liste-ouverte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23009FE2' stroke-width='1.8' stroke-linecap='butt' stroke-linejoin='miter' stroke-miterlimit='8'%3E%3Cpath d='M6 16L12 8l6 8'/%3E%3C/svg%3E"); }
+
+/* ---------- 3. Boutons, filtres et étiquettes : trois formes bien distinctes ---------- */
+/* Boutons : seuls à garder le contour (inchangés). Filtres : barre d'onglets soulignée. Étiquettes : fond teinté, sans contour. */
+.filtres { gap: 0 4px; border-bottom: 1px solid var(--carte); align-self: stretch; }
+.filtres .puce { border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--gris); padding: 7px 10px 6px; margin-bottom: -1px; font-size: 13.5px; font-weight: 600; }
+.filtres .puce:not(.actif):not([aria-pressed="true"]):hover { color: var(--bleu); border-bottom-color: var(--filet); background: transparent; }
+.filtres .puce.actif, .filtres .puce[aria-pressed="true"] { background: transparent; color: var(--bleu); border-bottom-color: var(--accent); font-weight: 700; }
+.filtres .puce .ico { color: inherit; }
+.barre-outils .filtres { flex: 1 1 auto; }
+
+.etiquette { font-size: 12px; padding: 3px 8px; border: 0; background: var(--tuile); color: var(--gris); }
+.etiquette.bleu { background: var(--tuile); color: var(--bleu); }
+.etiquette.accent { background: var(--teinte-accent); color: var(--bleu); }
+.etiquette.ok, .etiquette.ub-complet { background: var(--teinte-ok); color: var(--ok); }
+.etiquette.test, .etiquette.a-completer, .etiquette.ub-a-faire, .etiquette.retard { background: var(--teinte-attente); color: var(--attente); }
+/* Point d'état discret (colonne « Fiche » des contacts) */
+.point-etat { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gris); white-space: nowrap; }
+.point-etat::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: var(--ok); flex: none; }
+.point-etat.a-faire { color: var(--attente); }
+.point-etat.a-faire::before { background: var(--attente); }
+
+/* Boutons sous cadenas : lisibles, la raison au survol */
+.btn:disabled { opacity: 1; color: var(--gris); border-color: var(--filet); background: var(--tuile); cursor: not-allowed; }
+
+/* ---------- 4. Accueil : ce qui demande une action d'abord ---------- */
+.ac-onglets { gap: 0; border-bottom: 1px solid var(--carte); margin-bottom: 20px; }
+.ac-onglet { border: 0; border-bottom: 4px solid transparent; background: #fff; padding: 14px 18px 12px; margin-bottom: -1px; }
+.ac-onglet::after { display: none; }
+.ac-onglet .ac-n, .ac-onglet.zero .ac-n { color: var(--bleu); }
+.ac-onglet.zero .ac-n { font-weight: 400; }
+.ac-onglet:not(.actif):hover { background: var(--tuile); }
+.ac-onglet.actif { background: var(--tuile); color: var(--bleu); border-bottom-color: var(--accent); }
+.ac-onglet.actif .ac-n { color: var(--bleu); }
+.ac-onglet.actif .ac-sous { color: var(--gris); }
+.ac-onglet.zero:not(.actif) { border-color: transparent; }
+.ac-groupe { border-top: 0; padding-top: 0; }
+.ac-raccourcis-titre { margin: 26px 0 10px; }
+.ac-actions { margin-bottom: 18px; }
+@media (max-width: 640px) {
+  .contenu:has(> .ac-actions) > .ac-raccourcis-titre { order: 5; margin: 18px 0 8px; }
+  .ac-onglet { padding: 12px 10px 10px; }
+}
+
+/* ---------- 5. Fiche contact (la fiche d'un bien reste comme avant, choix de Joseph du 24/11) ---------- */
+/* Fiche contact : un seul bloc plein (le rôle choisi) ; le sigle passe sur fond tuile */
+.ct-sigle { background: var(--tuile); color: var(--bleu); }
+
+/* ---------- 6. Formulaires et petits textes ---------- */
+.titre-groupe { margin: 10px 0 -4px; padding-top: 12px; border-top: 1px solid var(--carte); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: var(--bleu); display: flex; align-items: center; gap: 10px; }
+.titre-groupe::before { content: ""; width: 20px; height: 3px; background: var(--accent); flex: none; }
+.action small { font-size: 12.5px; }
+.vide { color: var(--gris); }
+
+/* ---------- 7. Derniers petits textes bleu clair sur fond clair (relevé écran par écran) ---------- */
+.score small, .bt-chips small, .ob-n, details.tout-voir > summary, .ct-infos dt, .ct-cons dt, .lb-cle, .eq-lien, .za-plus, .mail-lien,
+.pr-prio.haute, .lx-sigle, .contenu details > summary, .chercheur u, .contenu span.n:not(h2 .n):not(.st-equipe .n):not(.sel-ordre .n), .lx-lettre .n { color: var(--bleu); }
+.ag-tete .auj span, .ag-tete .auj b, .ag-bande-jour.auj b { color: var(--bleu); }
+.ag-tete .auj { box-shadow: inset 0 -3px 0 var(--accent); }
+.ag-case.auj .ag-num { background: var(--bleu); color: #fff; }
+.score.excellent small, .onglets-bien .ob:not(.fait):not(.ferme) .ob-n, .depot u { color: var(--bleu); }
+.score small { font-size: 11px; }
+
+/* ---------- 8. Mêmes teintes que le site ---------- */
+input::placeholder, textarea::placeholder { color: var(--gris); opacity: .7; }
+.plein .petit, .plein .gris, .plein-stat .petit, .df-argent .petit { color: #D6E4F5; }
+
+/* ---------- 9. Relecture charte ---------- */
+/* Compteur du menu : case carrée bleu MOSAIC (plus de rond marron) */
+#menu a .pastille { border-radius: 0; background: var(--bleu); color: #fff; font-size: 12px; }
+/* Trait bleu clair aussi devant les intertitres de section (comme « VOTRE RECHERCHE » sur le site) */
+.ac-raccourcis-titre, .ct-coord > .lbl { display: flex; align-items: center; gap: 12px; }
+.ac-raccourcis-titre::before, .ct-coord > .lbl::before { content: ""; width: 28px; height: 3px; background: var(--accent); flex: none; }
+
+/* Audit du 24/11/2026 */
+/* Le losange de « Marquer comme fait » reste dessiné (la règle des flèches des boutons ne l'écrase plus) */
+.btn > span.losange-case[aria-hidden="true"] { display: grid; }
+/* Cases à cocher carrées, exactement comme sur le site (même modèle partout, Joseph 24/12/2026), et jamais écrasées dans une ligne étroite */
+input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; border: 1.5px solid var(--filet); border-radius: 0; background: #fff; cursor: pointer; display: inline-grid; place-content: center; margin: 0; transition: background .15s, border-color .15s; }
+input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="checkbox"]:checked { background: var(--bleu); border-color: var(--bleu); }
+input[type="checkbox"]:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+input[type="checkbox"]:disabled { cursor: not-allowed; }
+/* Sur iPhone, un bouton touché ne garde pas l'effet de survol */
+@media (hover: none) {
+  .btn:not(.principal):not(.fonce):not(.discret):not(.danger):hover { background-color: var(--fond); box-shadow: none; }
+  .btn.principal:not(:disabled):hover { background-color: var(--bleu); }
+}
+/* Audit du 24/11/2026 (Joseph : « gère les coins arrondis ») : angles droits partout, comme sur le site. Seuls restent ronds
+   les repères de carte (épingles, numéros, légende), l'anneau de l'avis de valeur et la roue de chargement. */
+.mail-pastille, .carte-adresse .carte, .verif .barre, .verif .barre i, .verif-texte > b .ico, .cadenas .ico, .srv-point, .srv-etat i,
+.int-logo, .int-pastille, .df-check li > .ico:first-child, .df-check li > span > .ico:first-child, .df-plie .rond, .df-ligne .bulle,
+#menu a .pastille, .an-pass-logo { border-radius: 0; }

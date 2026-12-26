@@ -1,0 +1,234 @@
+/* Version téléphone (1.80.0) : tout ce fichier ne s'applique que sous 760 px de large. Sur ordinateur, rien ne change.
+   Même charte : fond blanc, #003269, accent #009FE2, Figtree, angles droits. Menu en bas, sous le pouce (js/telephone.js). */
+.tel-barre, .tel-plus, .ct-appel, .tel-gestes { display: none; }
+
+@media (max-width: 599px), (max-width: 760px) and (hover: hover) {
+  :root { --tel-barre: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+  body { font-size: 16px; -webkit-tap-highlight-color: transparent; }
+
+  /* Ossature : le contenu au-dessus, la barre en bas */
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
+  .app > .nav { display: none; }
+  .contenu { padding: calc(18px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 96px max(16px, env(safe-area-inset-left, 0px)); -webkit-overflow-scrolling: touch; }
+  .contenu::before { width: 34px; height: 34px; }
+  .contenu::after { display: none; }
+
+  .tel-barre { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: var(--tel-barre); padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--filet); background: #fff; position: relative; z-index: 30; }
+  .tel-barre > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--gris); text-decoration: none; position: relative; cursor: pointer; padding: 0; }
+  .tel-barre .ico { width: 24px; height: 24px; }
+  .tel-barre .actif { color: var(--bleu); font-weight: 700; }
+  .tel-barre .actif::before { content: ""; position: absolute; top: -1px; left: 18px; right: 18px; height: 3px; background: var(--accent); }
+
+  /* Panneau « Plus » : le reste du menu, en tuiles */
+  .tel-plus { display: block; position: fixed; inset: 0 0 var(--tel-barre) 0; z-index: 25; background: #fff; overflow-y: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 28px; }
+  .tel-plus[hidden] { display: none; }
+  .tel-plus h1 { font-size: 28px; }
+  .tel-plus .lbl { margin: 18px 0 8px; }
+  .tel-recherche { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; margin-top: 14px; padding: 0 14px; border: 1px solid var(--filet); background: #fff; color: var(--gris); font: inherit; font-size: 16px; cursor: pointer; }
+  .tel-tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tel-tuiles a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1px solid var(--carte); color: var(--bleu); text-decoration: none; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
+  .tel-tuiles a.actif { border-color: var(--bleu); border-left: 3px solid var(--accent); background: var(--tuile); }
+  .tel-tuiles .ico { width: 22px; height: 22px; }
+  .tel-moi { margin-top: 20px; border-top: 1px solid var(--carte); padding-top: 12px; display: grid; gap: 4px; justify-items: start; }
+  .tel-profil { display: flex; align-items: center; gap: 12px; width: 100%; color: var(--bleu); text-decoration: none; padding: 4px 0 10px; }
+  .tel-profil > span:nth-child(2) { display: grid; line-height: 1.25; flex: 1; }
+  .tel-moi .lien { min-height: 44px; font-size: 15px; }
+
+  /* Titres et en-têtes */
+  h1 { font-size: 27px; }
+  .entete { gap: 14px; margin-bottom: 18px; }
+  .entete > div:first-child { padding-right: 40px; } /* le titre laisse la place au carré du coin ; les boutons, eux, prennent toute la largeur */
+  .entete .accroche { font-size: 15px; }
+  .entete .actions { width: 100%; padding-right: 0; }
+  .entete .actions .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Tout ce qui se touche : 44 px au moins, et 16 px dans les champs (sinon l'iPhone zoome à la saisie) */
+  .btn { min-height: 46px; padding: 10px 16px; font-size: 15px; max-width: 100%; white-space: normal; text-align: left; }
+  input, select, textarea { font-size: 16px; min-height: 48px; }
+  input[type="checkbox"], input[type="radio"] { min-height: 0; }
+  .puce { min-height: 40px; padding: 8px 14px; font-size: 14.5px; flex: none; }
+  .filtres { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  .filtres::-webkit-scrollbar { display: none; }
+  .recherche { min-width: 0; max-width: none; flex: 1 1 100%; }
+
+  /* Fenêtres : plein écran, boutons en bas sous le pouce */
+  .modale, .modale.large, .modale.modale-mail { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-top-width: 0; }
+  .modale[open] { display: flex; flex-direction: column; }
+  .modale[open] > form, .modale[open] > div:only-child { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .modale-corps { padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 18px; flex: 1 1 auto; overflow-y: auto; align-content: start; }
+  .modale-pied { margin-top: auto; }
+  .modale-pied { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .modale-pied .btn { flex: 1; justify-content: center; }
+
+  /* Recherche partout : les rappels de touches du clavier n'ont pas de sens au doigt */
+  .palette-pied, .palette-saisie kbd { display: none; }
+
+  /* Messages et bandeaux : au-dessus de la barre */
+  .toasts { bottom: calc(var(--tel-barre) + 12px); left: 16px; right: 16px; }
+  .avis-direct { bottom: calc(var(--tel-barre) + 12px); }
+
+  /* Connexion */
+  .connexion-carte { width: calc(100vw - 32px); box-shadow: none; border: 0; padding-left: 0; padding-right: 0; }
+
+  /* En-têtes : la phrase d'explication de chaque écran est réservée à l'ordinateur (sauf le message de l'accueil) */
+  .entete p.accroche:not([id]) { display: none; }
+
+  /* Accueil : d'abord ce qu'il y a à traiter (compteurs deux par deux), puis les raccourcis */
+  .contenu:has(> .ac-actions) { display: flex; flex-direction: column; }
+  .contenu:has(> .ac-actions) > #bord { order: 4; }
+  .contenu:has(> .ac-actions) > .ac-actions { order: 5; margin-top: 8px; }
+  .contenu:has(> .ac-actions) > p.petit { order: 6; }
+  .ac-onglets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .ac-onglet { padding: 12px; column-gap: 10px; }
+  .ac-onglet .ac-n { font-size: 32px; }
+  .ac-onglet .ac-nom { font-size: 12.5px; letter-spacing: .08em; }
+  .ac-onglet .ac-sous { display: none; }
+  .ac-groupe { columns: 1; }
+  .ac-actions .action small { display: none; }
+
+  /* Contacts : une carte par contact, le bouton d'appel à droite */
+  #liste > table.liste:has(td.ct-tel) { display: block; overflow: visible; }
+  #liste > table.liste:has(td.ct-tel) thead { display: none; }
+  #liste > table.liste:has(td.ct-tel) tbody { display: block; border-top: 1px solid var(--carte); }
+  #liste > table.liste:has(td.ct-tel) tr { display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--carte); }
+  #liste > table.liste:has(td.ct-tel) td { display: block; padding: 0; border: 0; grid-column: 1; background: none !important; }
+  #liste > table.liste:has(td.ct-tel) td:nth-child(2) { color: var(--gris); font-size: 14.5px; padding-left: 0; }
+  #liste > table.liste:has(td.ct-tel) td:nth-child(3) { margin-top: 6px; }
+  #liste > table.liste:has(td.ct-tel) td:nth-child(n+5) { display: none; }
+  #liste > table.liste:has(td.ct-tel) td.ct-tel { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  #liste > table.liste:has(td.ct-tel) td.ct-tel span { display: none; }
+  .ct-appel { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1.5px solid var(--bleu); color: var(--bleu); }
+  .ct-appel .ico { width: 22px; height: 22px; }
+  .ct-nom b { font-size: 16px; }
+  .chiffres-bien { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Prospects : une carte par recherche (client, ce qu'il cherche, biens qui correspondent, statut) */
+  table.rech-liste { display: block; }
+  table.rech-liste thead { display: none; }
+  table.rech-liste tbody { display: block; border-top: 1px solid var(--carte); }
+  table.rech-liste tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 14px 0; border-bottom: 1px solid var(--carte); }
+  table.rech-liste td { display: block; padding: 0; border: 0; background: none !important; grid-column: 1 / -1; }
+  table.rech-liste td:nth-child(1) b { font-size: 16px; }
+  table.rech-liste td:nth-child(2) { color: var(--gris); font-size: 14.5px; }
+  table.rech-liste td:nth-child(3) { grid-column: 1; }
+  table.rech-liste td:nth-child(4) { grid-column: 2; grid-row: 3; justify-self: end; }
+  table.rech-liste td:nth-child(5) { display: none; }
+
+  /* Paramètres : le bouton d'une ligne passe dessous, sur toute la largeur */
+  .par-ligne { grid-template-columns: auto minmax(0, 1fr); }
+  .par-ligne > :nth-child(n+3) { grid-column: 1 / -1; justify-content: center; }
+
+  /* Équipe : le bouton « Modifier la fiche » sous le nom, pas par-dessus */
+  .eq-tete { flex-wrap: wrap; position: static; }
+  .eq-tete .eq-modifier { position: static; flex: 1 1 100%; justify-content: center; }
+
+  /* Graphiques : la bulle reste dans l'écran (accrochée à gauche sur le premier tiers, à droite sur le dernier) */
+  .histo-col:nth-child(-n+4) .histo-bulle { left: 0; right: auto; transform: none; }
+  .histo-col:nth-last-child(-n+4) .histo-bulle { left: auto; right: 0; transform: none; }
+
+  /* Agenda : commandes sur toute la largeur */
+  .ag-barre { gap: 10px; }
+  .ag-barre .champ { flex: 1 1 calc(50% - 5px); }
+  .ag-barre .champ select { width: 100%; }
+
+  .ag-legende .ag-leg-zone { display: none; } /* légende de la grille de la semaine : sans objet sur un petit écran */
+  .ag-bande { max-width: none; }
+
+  /* Rapprochements (biens pour un prospect) : le score, une petite photo, puis le texte */
+  .carte.rapprochement.avec-photo { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+  .carte.rapprochement.avec-score.avec-photo { grid-template-columns: 56px 72px minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .carte.rapprochement .mini-photos { width: 72px; min-width: 0; }
+  .carte.rapprochement .score { width: 56px; }
+  section.bloc { padding-left: 14px; padding-right: 14px; }
+  section.bloc > div:has(> .rapprochement), .ac-groupe.ac-seul .bloc > div[style*="display:grid"] { grid-template-columns: minmax(0, 1fr); }
+  .carte.rapprochement > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .carte.rapprochement > span:last-child * { white-space: normal; }
+
+  /* Fiches d'un contact et d'un bien : les gestes rapides sous l'en-tête */
+  .tel-gestes { display: flex; gap: 8px; margin: 0 0 16px; }
+  .tel-gestes:empty { display: none; }
+  .tel-gestes .btn { flex: 1 1 0; justify-content: center; padding-left: 8px; padding-right: 8px; white-space: nowrap; min-width: 0; }
+  .contact-tete, .bien-tete { padding: 14px; }
+  .ct-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ct-actions .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Tableau de bord (1.187.2) : les 4 chiffres deux par deux, petites cases trois par trois, la page reste courte au doigt */
+  .tb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tb-stats .stat { padding: 12px; }
+  .tb-stats .lbl { font-size: 12px; letter-spacing: .08em; min-height: 2.6em; }
+  .tb-stats .stat-val { font-size: 22px; }
+  .tb-minis, .tb-com { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tb-mini { padding: 10px 8px; }
+  .tb-mini-val, .tb-com .tb-mini-val { font-size: 18px; }
+  .tb-mini-lbl { font-size: 12.5px; line-height: 1.25; }
+  .tb-mini .petit { font-size: 12px; }
+
+  /* Audit du 24/11/2026 : la frise des étapes d'un dossier défile seule, la page ne glisse plus de côté */
+  .parcours { overflow-x: auto; scrollbar-width: none; margin-left: -4px; margin-right: -4px; }
+  .parcours::-webkit-scrollbar { display: none; }
+  .parcours .phase { flex: 0 0 92px; }
+  .prochaine { flex-direction: column; align-items: stretch; }
+}
+
+/* Animations de la version téléphone (1.189.0, Joseph, 26/12/2026 : « c'est cool d'avoir des animations, ça rend l'application
+   agréable à utiliser »). Gestes de l'iPhone : une fiche glisse de la droite, le retour revient de la gauche, une fenêtre monte
+   du bas, ce qu'on touche s'enfonce un instant. Courtes (0,2 à 0,3 s) pour rester fluides ; coupées si l'iPhone demande
+   moins de mouvement (Réglages > Accessibilité > Mouvement). */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference), (max-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Changement d'écran */
+  .contenu.arrivee[data-sens="avant"] > * { animation: tel-avant .26s cubic-bezier(.2, .8, .2, 1) both; }
+  .contenu.arrivee[data-sens="retour"] > * { animation: tel-retour .26s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes tel-avant { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes tel-retour { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  /* Fenêtres : elles montent du bas comme une feuille de l'iPhone */
+  .modale[open] { animation: tel-feuille .3s cubic-bezier(.2, .85, .25, 1); }
+  @keyframes tel-feuille { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  /* Panneau « Plus » : il monte, ses tuiles arrivent l'une après l'autre */
+  .tel-plus:not([hidden]) { animation: tel-feuille .26s cubic-bezier(.2, .85, .25, 1); }
+  .tel-plus:not([hidden]) .tel-tuiles a { animation: arriver .24s cubic-bezier(.2, .8, .2, 1) both; }
+  .tel-plus:not([hidden]) .tel-tuiles a:nth-child(2) { animation-delay: .02s; }
+  .tel-plus:not([hidden]) .tel-tuiles a:nth-child(3) { animation-delay: .04s; }
+  .tel-plus:not([hidden]) .tel-tuiles a:nth-child(n+4) { animation-delay: .06s; }
+  /* Barre du bas : le trait bleu se pose sous l'onglet choisi, l'icône réagit au doigt */
+  .tel-barre .actif::before { animation: tel-trait .25s cubic-bezier(.2, .8, .2, 1) both; transform-origin: center; }
+  @keyframes tel-trait { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .tel-barre .ico { transition: transform .15s; }
+  .tel-barre > *:active .ico { transform: scale(.86); }
+  .tel-barre .actif .ico { animation: tel-rebond .32s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes tel-rebond { 0% { transform: scale(.8); } 100% { transform: scale(1); } }
+  /* Ce qu'on touche s'enfonce un instant (cartes, lignes, tuiles, compteurs) */
+  .carte, .carte-bien, .rl-carte, .df-carte, .tb-ligne, tr.clic, .tel-tuiles a, .ac-onglet, .tel-recherche, .tel-profil, .puce { transition: transform .12s ease-out, background-color .15s; }
+  .carte:active, .carte-bien:active, .rl-carte:active, .df-carte:active, .tb-ligne:active, tr.clic:active, .tel-tuiles a:active, .ac-onglet:active, .tel-recherche:active, .tel-profil:active { transform: scale(.98); }
+  .puce:active { transform: scale(.95); }
+  /* Messages : ils montent au-dessus de la barre */
+  .toast { animation: tel-feuille .3s cubic-bezier(.2, .85, .25, 1); }
+}
+
+/* iPhone Duo ouvert (1.188.0) : le grand écran garde le logiciel de l'ordinateur (choix de Joseph, 26/12/2026 : « quasiment
+   comme sur l'ordi »), seulement adapté au doigt. Fermé, l'écran extérieur reste sous 760 px : version téléphone ci-dessus.
+   Ne s'applique qu'à un écran tactile sans souris (hover: none) : un ordinateur, même tactile, ne change pas. */
+@media (min-width: 600px) and (hover: none) and (pointer: coarse) {
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .contenu { padding-top: max(28px, env(safe-area-inset-top, 0px)); padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .nav { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); }
+  /* 16 px dans les champs, sinon l'iPhone zoome à la saisie ; 44 px au moins pour tout ce qui se touche */
+  input, select, textarea { font-size: 16px !important; }
+  .btn { min-height: 44px; }
+  .nav a, .nav-groupe-titre { min-height: 44px; }
+  .puce { min-height: 44px; }
+  .tb-nav .btn { min-width: 44px; justify-content: center; }
+  /* Les rappels de touches du clavier n'ont pas de sens au doigt */
+  #palette-touche, .palette-pied, .palette-saisie kbd { display: none; }
+  /* Une liste plus large que l'écran défile dans son cadre, la page ne glisse pas de côté */
+  #liste:has(> table.liste) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* iPhone Duo ouvert tenu en hauteur (environ 670 px de large) : menu un peu plus étroit, cartes qui se resserrent */
+@media (min-width: 600px) and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+  .app { grid-template-columns: 200px minmax(0, 1fr); }
+  .contenu { padding-left: 22px; padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+  .carte.rapprochement.avec-photo { grid-template-columns: 120px minmax(0, 1fr); }
+  .carte.rapprochement.avec-score.avec-photo { grid-template-columns: 64px 120px minmax(0, 1fr); }
+  .carte.rapprochement .mini-photos { width: 120px; max-width: 100%; }
+}

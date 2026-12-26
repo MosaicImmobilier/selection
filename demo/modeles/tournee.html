@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tournée de prospection {{ f.numero }} · Mosaic Immobilier</title>
+<style>
+@font-face { font-family: "Figtree"; font-weight: 400; src: url("{{ assets }}/Figtree-Regular.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("{{ assets }}/Figtree-Medium.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("{{ assets }}/Figtree-SemiBold.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("{{ assets }}/Figtree-Bold.ttf"); }
+@page { size: A4; margin: 0; }
+:root {
+  --bleu: #003269; --accent: #009FE2; --nuit: #001B4D; --tuile: #EEF3F8;
+  --gris: #4A5A75; --filet: #C9D3E0; --carte: #DCE3EC; --alerte: #B42318;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Figtree", sans-serif; font-weight: 400; color: var(--bleu);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+b, strong { font-weight: 700; }
+.page { position: relative; width: 794px; height: 1123px; overflow: hidden;
+  padding: 0 61px 0 60px; page-break-after: always; break-after: page; background: #fff; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* Décor : le même que l'avis de valeur et le compte rendu de mandat */
+.carre { position: absolute; top: 0; right: 0; width: 91px; height: 91px; background: var(--bleu); }
+.points { position: absolute; left: 596px; top: 36px; width: 86.45px; height: 50px;
+  background-image: radial-gradient(circle, #D3DBE6 1.25px, transparent 1.6px);
+  background-size: 12.35px 12.5px; background-position: 0 0; }
+.barre { position: absolute; left: 0; width: 6px; background: var(--accent); }
+.logo { position: absolute; left: 60px; top: 56px; width: 158px; }
+
+.surtitre { font-weight: 700; font-size: 11.5px; letter-spacing: 0.145em; color: var(--accent); text-transform: uppercase; }
+.entete { padding-top: 124px; }
+h1 { font-weight: 700; font-size: 26px; line-height: 1.1; margin-top: 6px; color: var(--bleu); letter-spacing: -0.003em; }
+.accroche { font-size: 13px; color: var(--gris); margin-top: 7px; }
+.tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.tuile { background: var(--tuile); height: 50px; padding: 9px 10px 0; }
+.lbl { font-weight: 700; font-size: 8.8px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
+.tuile .val { font-weight: 700; font-size: 14px; margin-top: 6px; white-space: nowrap; }
+.tuile .val small { font-size: 10px; margin-left: 3px; }
+.carte { margin-top: 12px; width: 673px; height: 300px; border: 1px solid var(--filet); display: block; object-fit: cover; }
+.carte.court { height: 240px; }
+.titre-sec { font-weight: 700; font-size: 14.5px; padding-bottom: 6px; border-bottom: 1px solid var(--filet); margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.titre-sec small { font-weight: 400; font-size: 9.5px; color: var(--gris); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tab { margin-top: 2px; font-size: 9.6px; }
+.tab th { text-align: left; font-weight: 700; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding: 5px 6px 3px 0; border-bottom: 1px solid var(--carte); }
+.tab td { padding: 4px 6px 3px 0; border-bottom: 1px solid var(--carte); color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.tab td.v { color: var(--bleu); font-weight: 700; }
+.mot { margin-top: 10px; font-size: 10.6px; line-height: 15px; color: var(--gris); white-space: pre-line; border-left: 3px solid var(--accent); padding: 4px 0 4px 10px;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.bas { position: absolute; left: 60px; right: 61px; top: 952px; }
+.rgpd { font-size: 8.4px; line-height: 1.35; color: var(--gris); border: 1px solid var(--filet); padding: 7px 10px; }
+.rgpd b { color: var(--bleu); }
+
+/* Pages des arrêts : deux par page */
+.haut { position: absolute; left: 60px; right: 61px; top: 30px; display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--filet); padding-bottom: 7px; font-size: 10px; color: var(--gris); }
+.haut b { color: var(--bleu); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.arret { position: absolute; left: 60px; right: 61px; height: 470px; overflow: hidden; }
+.arret.a1 { top: 70px; }
+.arret.a2 { top: 556px; }
+.arret-tete { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; border-bottom: 2px solid var(--bleu); padding-bottom: 7px; }
+.num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.nom { font-weight: 700; font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sous { font-size: 9.5px; color: var(--gris); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.heure { text-align: right; }
+.heure .v { font-weight: 700; font-size: 15px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; height: 278px; overflow: hidden; }
+.bloc + .bloc { margin-top: 7px; }
+.bloc .lbl { display: block; margin-bottom: 2px; }
+.bloc p { font-size: 9.8px; line-height: 1.32; color: var(--gris); }
+.bloc p b { color: var(--bleu); }
+.bloc p.fort { color: var(--bleu); font-weight: 700; font-size: 10.4px; }
+.alerte { color: var(--alerte) !important; font-weight: 700; }
+.court4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.qui { list-style: none; }
+.qui li { font-size: 9.8px; line-height: 1.3; color: var(--gris); padding: 3px 0; border-bottom: 1px dotted var(--carte); }
+.qui li:last-child { border-bottom: 0; }
+.qui li .r { display: block; font-weight: 700; font-size: 7.8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.qui li b { color: var(--bleu); }
+.cr { border: 1px solid var(--filet); background: var(--tuile); padding: 8px 10px; margin-top: 8px; height: 162px; }
+.cr .lbl { margin-bottom: 6px; display: flex; justify-content: space-between; }
+.cr .lbl small { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--gris); font-size: 8.5px; }
+.cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px 10px; }
+.case { font-size: 9.6px; display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+.case i { width: 10px; height: 10px; border: 1.2px solid var(--bleu); background: #fff; flex: none; }
+.lignes-cr { margin-top: 9px; }
+.lignes-cr div { height: 19px; border-bottom: 1px solid var(--filet); font-size: 9px; color: var(--gris); padding-top: 6px; }
+
+/* Pied de page */
+/* Trame commune de tous les documents (js/trame.js, 1.181.0) : décor, haut des pages suivantes, pied de page */
+.carre.n { width: 31px; height: 31px; }
+.points.n { left: 693.8px; top: 1.75px; width: 61.75px; height: 25px; }
+.logoN { position: absolute; left: 60px; top: 49px; width: 112.6px; }
+.nomN { position: absolute; right: 60px; top: 62px; font-weight: 700; font-size: 10px; line-height: 1.2; color: var(--bleu); }
+.pied { position: absolute; left: 60px; right: 60px; top: 1037px; text-align: center; }
+.pied .filet { position: relative; height: 12px; }
+.pied .filet::before, .pied .filet::after { content: ""; position: absolute; top: 5.5px; height: 1px; background: var(--bleu); }
+.pied .filet::before { left: 0; right: calc(50% + 12px); }
+.pied .filet::after { right: 0; left: calc(50% + 12px); }
+.pied .losange { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.pied .losange i { display: block; width: 8.5px; height: 8.5px; background: var(--accent); transform: rotate(45deg); margin: 2px 0; }
+.pied p { font-size: 7.47px; line-height: 11.5px; color: var(--gris); }
+.pied .lignes { margin-top: 5px; }
+</style>
+</head>
+<body>
+{% macro pied(n, total) %}
+  <div class="pied">
+    <div class="filet"><div class="losange"><i></i></div></div>
+    <div class="lignes">
+      <p>SAS MOSAIC IMMOBILIER au capital de 1 500 € · 57 av. du Dr Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes · TVA FR42 992 079 053</p>
+      <p>Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 0605 2025 000 000 187 délivrée par la CCI Nice Côte d'Azur · Titulaire ne recevant ni fonds, ni effets, ni valeurs</p>
+      <p>Garantie financière et assurance RCP : GALIAN-SMABTP, n° GF0000012169 · Barème d'honoraires sur www.mosaicimmobilier.com</p>
+      <p>04 93 48 27 09 · contact@mosaicimmobilier.com · www.mosaicimmobilier.com · Tournée de prospection n° {{ f.numero }} · Document interne, à ne pas diffuser · Page {{ n }}/{{ total }}</p>
+    </div>
+  </div>
+{% endmacro %}
+
+<!-- ============ Page 1 : la tournée, la carte, l'ordre de passage ============ -->
+<section class="page">
+  <div class="carre"></div>
+  <div class="points"></div>
+  <div class="barre" style="top: 227px; height: 112px"></div>
+  <img class="logo" src="{{ assets }}/logo_mosaic.png" alt="Mosaic Immobilier">
+  <div class="entete">
+    <div class="surtitre">{{ f.surtitre }}</div>
+    <h1>{{ f.titre }}</h1>
+    <p class="accroche">{{ f.accroche }}</p>
+  </div>
+  <div class="tuiles">
+    {% for t in f.tuiles %}<div class="tuile"><div class="lbl">{{ t.k }}</div><div class="val">{{ t.v }}{% if t.u %}<small>{{ t.u }}</small>{% endif %}</div></div>{% endfor %}
+  </div>
+  {% if f.carte %}<img class="carte{% if f.arrets.length > 10 %} court{% endif %}" src="{{ f.carte }}" alt="Carte de la tournée">{% endif %}
+  <div class="titre-sec"><span>Ordre de passage</span><small>départ de l'agence, 15 minutes par arrêt, retour à l'agence</small></div>
+  <table class="tab">
+    <colgroup><col style="width: 26px"><col style="width: 44px"><col style="width: 31%"><col><col style="width: 21%"></colgroup>
+    <thead><tr><th>N°</th><th>Vers</th><th>Société</th><th>Adresse</th><th>Procédure</th></tr></thead>
+    <tbody>
+      {% for a in f.arrets %}<tr><td class="v">{{ a.n }}</td><td class="v">{{ a.heure }}</td><td class="v">{{ a.societe }}</td><td>{{ a.adresse }}{% if a.alerte %} · à vérifier{% endif %}</td><td>{{ a.motif }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if f.notes %}<p class="mot"><b>Le mot de la direction :</b> {{ f.notes }}</p>{% endif %}
+  <div class="bas">
+    <p class="rgpd"><b>Document de travail interne.</b> Les informations viennent de sources publiques (BODACC, Base Adresse Nationale, cadastre, fichier des locaux des personnes morales de la DGFiP, annuaire des entreprises) et ne concernent que des sociétés ; les dirigeants y sont nommés pour cette tournée seulement. Ne laissez pas ce document chez un tiers, et détruisez-le une fois les comptes rendus saisis. Une société qui ne veut plus être contactée : cochez « Ne plus contacter », elle ne sera plus jamais démarchée.</p>
+  </div>
+  {{ pied(1, f.total) }}
+</section>
+
+<!-- ============ Les arrêts, deux par page, avec le compte rendu à cocher ============ -->
+{% for page in f.pages %}
+<section class="page">
+  <div class="carre n"></div>
+  <div class="points n"></div>
+  <div class="haut"><b>{{ f.numero }} · {{ f.titre }}</b><span>{{ f.jour }}{% if f.conseiller.nom %} · {{ f.conseiller.nom }}{% endif %}</span></div>
+  {% for a in page %}
+  <div class="arret a{{ loop.index }}">
+    <div class="arret-tete">
+      <div class="num">{{ a.n }}</div>
+      <div><div class="nom">{{ a.societe }}</div><div class="sous">{{ a.sous }}</div></div>
+      <div class="heure"><div class="lbl">Vers</div><div class="v">{{ a.heure or "—" }}</div></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="bloc"><span class="lbl">Le local</span>
+          <p class="fort">{{ a.adresse }}</p>
+          {% if a.alerte %}<p class="alerte">{{ a.alerte }}</p>{% endif %}
+          {% if a.adresse_annonce %}<p>Adresse de l'annonce : {{ a.adresse_annonce }}</p>{% endif %}
+          {% if a.parcelle %}<p>{{ a.parcelle }}</p>{% endif %}
+        </div>
+        <div class="bloc"><span class="lbl">La procédure</span>
+          <p><b>{{ a.procedure }}</b>{% if a.tribunal %} · {{ a.tribunal }}{% endif %}</p>
+          {% if a.approche %}<p class="court4">{{ a.approche }}</p>{% endif %}
+        </div>
+        {% if a.sur_place.length %}<div class="bloc"><span class="lbl">Sur place</span>
+          {% for x in a.sur_place %}<p>{{ x }}</p>{% endfor %}
+        </div>{% endif %}
+        {% if a.raisons.length %}<div class="bloc"><span class="lbl">Pourquoi cette piste{% if a.note != null %} · note {{ a.note }}/100{% endif %}</span>
+          <p>{{ a.raisons | join(" · ") }}</p>
+        </div>{% endif %}
+      </div>
+      <div>
+        <div class="bloc"><span class="lbl">Qui contacter</span>
+          <ul class="qui">
+            {% for c in a.contacts %}<li><span class="r">{{ c.role }}</span><b>{{ c.nom }}</b>{% if c.detail %}<br>{{ c.detail }}{% endif %}{% if c.alerte %}<br><span class="alerte">{{ c.alerte }}</span>{% endif %}</li>{% endfor %}
+          </ul>
+          {% if a.autres %}<p>{{ a.autres }}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="cr">
+      <div class="lbl"><span>Compte rendu</span><small>à saisir ensuite dans Mosaic Center, menu Tournées</small></div>
+      <div class="cases">
+        {% for c in f.cases %}<div class="case"><i></i>{{ c }}</div>{% endfor %}
+      </div>
+      <div class="lignes-cr">
+        <div>Rendez-vous ou rappel le : ............................................ Personne rencontrée : ............................................</div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {{ pied(loop.index + 1, f.total) }}
+</section>
+{% endfor %}
+</body>
+</html>
