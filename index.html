@@ -526,7 +526,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
           ${(b.equipements || []).length ? `<ul class="puces">${b.equipements.map((x) => `<li>${e(x)}</li>`).join("")}</ul>` : ""}</div>
         <div class="c-cond"><h3 class="sec"><span class="losange"></span>${e(b.titre_conditions)}</h3><table><tbody>${(b.conditions || []).map((x) => `<tr><td>${e(x.k)}</td><td class="v">${e(x.v)}</td></tr>`).join("")}
           ${b.dpe ? `<tr><td>DPE</td><td class="v">${b.dpe_lettre ? `<span class="dpe">${LETTRES.map(([l, c]) => `<span class="${l === b.dpe_lettre ? "oui" : ""}" style="background:${c}">${l}</span>`).join("")}</span>` : e(b.dpe)}</td></tr>` : ""}</tbody></table>
-          <div class="liens">${b.fiche ? `<button type="button" class="btn discret" data-fiche="${e(b.fiche)}" data-fiche-nom="${e(b.fiche_nom || `MOSAIC - Fiche du bien${b.reference ? " " + b.reference : ""}.pdf`)}">${ICONES.pdf}<span>Fiche du bien (PDF)</span></button>` : ""}${b.reference ? `<span class="ref">Référence ${e(b.reference)}</span>` : ""}</div></div>
+          <div class="liens">${b.fiche ? `<button type="button" class="btn discret" data-fiche="${e(b.fiche)}" data-fiche-nom="${e(b.fiche_nom || `Mosaic - Fiche du bien${b.reference ? " " + b.reference : ""}.pdf`)}">${ICONES.pdf}<span>Fiche du bien (PDF)</span></button>` : ""}${b.reference ? `<span class="ref">Référence ${e(b.reference)}</span>` : ""}</div></div>
         <div class="c-caract">${(b.caracteristiques || []).length ? `<h3 class="sec"><span class="losange"></span>Caractéristiques</h3><table><tbody>${b.caracteristiques.map((x) => `<tr><td>${e(x.k)}</td><td class="v">${e(x.v)}</td></tr>`).join("")}</tbody></table>` : ""}</div>
         <div class="c-situ">${b.carte ? `<h3 class="sec"><span class="losange"></span>Situation</h3><div class="carte"><img src="${e(b.carte)}" alt="Zone approximative du bien" loading="lazy"><p class="legende">Zone approximative${b.accroche ? " · " + e(b.accroche) : ""} · l'adresse exacte vous est communiquée une fois la visite confirmée</p></div>` : ""}</div>
       </div>
@@ -921,7 +921,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   }
 
   // Fiche PDF du bien (16/12/2026, demande de Joseph : jamais d'adresse technique sous les yeux du client) : le fichier est
-  // récupéré par la page puis enregistré sous son nom « MOSAIC - Fiche du bien … .pdf », sans lien vers le serveur de fichiers.
+  // récupéré par la page puis enregistré sous son nom « Mosaic - Fiche du bien … .pdf », sans lien vers le serveur de fichiers.
   document.addEventListener("click", async (ev) => {
     const bt = ev.target.closest("[data-fiche]");
     if (!bt || bt.disabled) return;
@@ -932,7 +932,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
       if (!r.ok) throw new Error();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([await r.blob()], { type: "application/pdf" }));
-      a.download = bt.dataset.ficheNom || "MOSAIC - Fiche du bien.pdf";
+      a.download = (bt.dataset.ficheNom || "Mosaic - Fiche du bien.pdf").replace(/^Mosaic - /, "Mosaic - ");
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       txt.textContent = avant;
