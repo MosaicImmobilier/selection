@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avis de valeur {{ c.reference }} · Mosaic Immobilier</title>
+<style>
+@font-face { font-family: "Figtree"; font-weight: 400; src: url("{{ assets }}/Figtree-Regular.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("{{ assets }}/Figtree-Medium.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("{{ assets }}/Figtree-SemiBold.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("{{ assets }}/Figtree-Bold.ttf"); }
+@page { size: A4; margin: 0; }
+:root {
+  --bleu: #003269; --accent: #009FE2; --nuit: #001B4D; --tuile: #EEF3F8;
+  --gris: #4A5A75; --filet: #C9D3E0; --carte: #DCE3EC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Figtree", sans-serif; font-weight: 400; color: var(--bleu);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+b, strong, .b { font-weight: 700; }
+.page { position: relative; width: 794px; height: 1123px; overflow: hidden;
+  padding: 0 61px 0 60px; page-break-after: always; break-after: page; background: #fff; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.contenu { position: relative; }
+
+/* Décor */
+.carre { position: absolute; top: 0; right: 0; width: 91px; height: 91px; background: var(--bleu); }
+.points { position: absolute; left: 596px; top: 36px; width: 86.45px; height: 50px;
+  background-image: radial-gradient(circle, #D3DBE6 1.25px, transparent 1.6px);
+  background-size: 12.35px 12.5px; background-position: 0 0; }
+.barre { position: absolute; left: 0; width: 6px; background: var(--accent); }
+.filigrane { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-32deg);
+  font-weight: 700; font-size: 150px; letter-spacing: 0.12em; color: rgba(0,159,226,0.07);
+  white-space: nowrap; pointer-events: none; z-index: 5; }
+
+/* En-tête */
+.logo { position: absolute; left: 60px; top: 56px; width: 158px; }
+.surtitre { font-weight: 700; font-size: 11.5px; letter-spacing: 0.145em; color: var(--accent);
+  text-transform: uppercase; }
+.entete { padding-top: 124px; }
+h1 { font-weight: 700; font-size: 27.9px; line-height: 1.1; margin-top: 6px; color: var(--bleu); letter-spacing: -0.003em; }
+.accroche { font-size: 13.35px; color: var(--gris); margin-top: 7px; }
+.tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.tuile { background: var(--tuile); height: 46px; padding: 9px 10px 0; }
+.lbl { font-weight: 700; font-size: 8.8px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
+.tuile .val { font-weight: 700; font-size: 11.6px; margin-top: 5px; white-space: nowrap; }
+
+/* Sections */
+.section { margin-top: 17px; }
+.titre-sec { display: flex; align-items: baseline; gap: 9px; font-weight: 700; font-size: 15.7px;
+  padding-bottom: 7px; border-bottom: 1px solid var(--filet); color: var(--bleu); }
+.titre-sec .num { color: var(--accent); }
+.sous { font-weight: 700; font-size: 9.4px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-top: 8px; }
+.texte { font-size: 12px; line-height: 17px; color: var(--gris); }
+
+.proprio { display: grid; grid-template-columns: 1.23fr 1fr 1fr 1.3fr; margin-top: 9px; border: 1px solid var(--carte); border-left: 3px solid var(--bleu); }
+.proprio > div { padding: 6px 10px 6px 11px; border-left: 1px solid var(--carte); min-height: 42px; }
+.proprio > div:first-child { border-left: 0; }
+.proprio .k { font-size: 9.1px; color: var(--gris); }
+.proprio .v { font-weight: 700; font-size: 11px; margin-top: 2px; line-height: 1.2; }
+.proprio > .adresse { grid-column: 1 / -1; min-height: 0; border-left: 0; border-top: 1px solid var(--carte); padding: 3px 10px 3px 11px; display: flex; gap: 8px; align-items: baseline; }
+.proprio > .adresse .v { margin-top: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+.tab { margin-top: 7px; font-size: 10.75px; }
+.tab th { background: var(--tuile); font-weight: 700; text-align: left; padding: 6px 9px 5px; height: 24px; }
+.tab td { padding: 5px 9px 4px; height: 23px; border-bottom: 1px solid var(--carte); color: var(--gris); }
+.tab .r { text-align: right; }
+.tab tr.total td { font-weight: 700; color: var(--bleu); border-bottom: 1.5px solid var(--bleu); }
+
+.faits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.fait { border: 1px solid var(--carte); border-top: 3px solid var(--accent); padding: 7px 9px 6px; min-height: 43px; }
+.fait .k { font-size: 9.1px; color: var(--gris); }
+.fait .v { font-weight: 700; font-size: 11px; margin-top: 2px; line-height: 1.2; }
+
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 8px; }
+.carte { border: 1px solid var(--carte); border-top: 3px solid var(--accent); padding: 10px 11px 8px; }
+.carte.fonce { border-top-color: var(--bleu); }
+.carte h3 { font-weight: 700; font-size: 12.1px; line-height: 1.3; color: var(--bleu); }
+.carte p { font-size: 10.6px; line-height: 15px; color: var(--gris); margin-top: 5px; }
+.puces { list-style: none; margin-top: 5px; }
+.puces li { position: relative; padding-left: 16px; font-size: 10.7px; line-height: 15px; color: var(--gris); margin-top: 3px; }
+.puces li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 6px; height: 6px;
+  background: var(--accent); transform: rotate(45deg); }
+.reco .puces li { font-size: 11.4px; line-height: 15.5px; }
+.puces li.limite::before { background: var(--bleu); }
+
+.methode { margin-top: 9px; font-size: 12px; color: var(--gris); }
+.refs td { font-size: 10.75px; white-space: nowrap; }
+.note { font-size: 9.05px; color: var(--gris); margin-top: 4px; line-height: 1.3; }
+.sources { font-size: 7.4px; color: #7B889C; margin-top: 4px; line-height: 1.3; }
+
+/* Bloc valeur */
+.valeur { display: grid; grid-template-columns: 374px 1fr; background: var(--bleu); color: #fff; margin-top: 11px; min-height: 172px; }
+.valeur .g { padding: 17px 20px 16px 21px; border-right: 1px solid rgba(255,255,255,0.18); }
+.valeur .d { padding: 17px 20px 16px 21px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.valeur .lbl { font-size: 10.1px; }
+.gros { display: flex; align-items: baseline; gap: 10px; margin-top: 7px; white-space: nowrap; }
+.gros .n { font-weight: 700; font-size: 37.6px; line-height: 1; }
+.gros .u { font-weight: 700; font-size: 14.85px; }
+.duo { display: flex; gap: 24px; margin-top: 10px; }
+.duo .k, .valeur .d .k { font-size: 9.85px; opacity: 0.92; }
+.duo .v { font-weight: 700; font-size: 16px; margin-top: 3px; white-space: nowrap; }
+.duo .u2 { font-size: 11.5px; margin-left: 4px; }
+.valeur .d .v { font-weight: 700; font-size: 17.5px; margin-top: 3px; white-space: nowrap; }
+.calcul { font-size: 9.6px; line-height: 13px; margin-top: 10px; opacity: 0.92; }
+
+.reco .gros-accent { font-weight: 700; font-size: 17.4px; color: var(--accent); margin-top: 6px; }
+.icone { width: 32px; height: 32px; background: var(--tuile); display: flex; align-items: center; justify-content: center; margin-bottom: 9px; }
+.icone svg { width: 19px; height: 19px; color: var(--bleu); stroke: var(--bleu); fill: none; stroke-width: 1.5; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 8; }
+
+.cta { display: flex; align-items: center; gap: 19px; margin-top: 10px; }
+.bouton { background: var(--accent); color: #fff; font-weight: 700; font-size: 12.05px; padding: 0 17px; height: 34px; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.cta .t { font-size: 12px; color: var(--gris); }
+.signature { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; }
+.signature .nom { font-weight: 700; font-size: 13.5px; }
+.signature .ligne { font-size: 10.7px; line-height: 15px; color: var(--gris); margin-top: 2px; }
+.validite { border: 1px solid var(--carte); border-left: 3px solid var(--accent); padding: 8px 16px; font-size: 11px; color: var(--gris); white-space: nowrap; }
+.validite b { color: var(--bleu); }
+.cadre { background: var(--tuile); padding: 15px 15px 13px; margin-top: 17px; }
+.cadre p { font-size: 8.85px; line-height: 13px; color: var(--gris); text-align: justify; margin-top: 7px; }
+
+/* Pied de page */
+/* Trame commune de tous les documents (js/trame.js, 1.181.0) : décor, haut des pages suivantes, pied de page */
+.carre.n { width: 31px; height: 31px; }
+.points.n { left: 693.8px; top: 1.75px; width: 61.75px; height: 25px; }
+.logoN { position: absolute; left: 60px; top: 49px; width: 112.6px; }
+.nomN { position: absolute; right: 60px; top: 62px; font-weight: 700; font-size: 10px; line-height: 1.2; color: var(--bleu); }
+.pied { position: absolute; left: 60px; right: 60px; top: 1037px; text-align: center; }
+.pied .filet { position: relative; height: 12px; }
+.pied .filet::before, .pied .filet::after { content: ""; position: absolute; top: 5.5px; height: 1px; background: var(--bleu); }
+.pied .filet::before { left: 0; right: calc(50% + 12px); }
+.pied .filet::after { right: 0; left: calc(50% + 12px); }
+.pied .losange { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.pied .losange i { display: block; width: 8.5px; height: 8.5px; background: var(--accent); transform: rotate(45deg); margin: 2px 0; }
+.pied p { font-size: 7.47px; line-height: 11.5px; color: var(--gris); }
+.pied .lignes { margin-top: 5px; }
+</style>
+</head>
+<body>
+{% macro decor(page, barre_top, barre_h) %}
+  {% if page == 1 %}<div class="carre"></div>
+  <div class="points"></div>
+  <div class="barre" style="top: {{ barre_top }}px; height: {{ barre_h }}px"></div>
+  {% else %}<div class="carre n"></div>
+  <div class="points n"></div>
+  <img class="logoN" src="{{ assets }}/logo_mosaic.png" alt="Mosaic Immobilier">
+  <div class="nomN">Avis de valeur · n° {{ c.reference }}</div>
+  {% endif %}{% if d.exemple %}<div class="filigrane">{{ d.filigrane or "EXEMPLE" }}</div>{% endif %}
+{% endmacro %}
+{% macro pied(n) %}
+  <div class="pied" data-pied>
+    <div class="filet"><div class="losange"><i></i></div></div>
+    <div class="lignes">
+      <p>SAS MOSAIC IMMOBILIER au capital de 1 500 € · 57 av. du Dr Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes · TVA FR42 992 079 053</p>
+      <p>Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 0605 2025 000 000 187 délivrée par la CCI Nice Côte d'Azur · Titulaire ne recevant ni fonds, ni effets, ni valeurs</p>
+      <p>Garantie financière et assurance RCP : GALIAN-SMABTP, n° GF0000012169 · Barème d'honoraires sur www.mosaicimmobilier.com</p>
+      <p>04 93 48 27 09 · contact@mosaicimmobilier.com · www.mosaicimmobilier.com · Avis de valeur n° {{ c.reference }} · Page {{ n }}/2</p>
+    </div>
+  </div>
+{% endmacro %}
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  {{ decor(1, 227, 112) }}
+  <img class="logo" src="{{ assets }}/logo_mosaic.png" alt="Mosaic Immobilier">
+  <div class="contenu" data-contenu>
+    <div class="entete">
+      <div class="surtitre">{% if d.exemple %}{{ (d.filigrane or "Exemple")|capitalize }} · {% endif %}Avis de valeur · {{ v.mot_mode }}</div>
+      <h1>{{ v.titre }}</h1>
+      <div class="accroche">{{ c.accroche }}</div>
+    </div>
+    <div class="tuiles">
+      <div class="tuile"><div class="lbl">Date de l'avis</div><div class="val">{{ c.date_avis }}</div></div>
+      <div class="tuile"><div class="lbl">Référence</div><div class="val">{{ c.reference }}</div></div>
+      <div class="tuile"><div class="lbl">{{ d.conseiller_titre or "Votre consultant" }}</div><div class="val">{{ d.conseiller }}</div></div>
+      <div class="tuile"><div class="lbl">Valable jusqu'au</div><div class="val">{{ c.valable_jusqu_au }}</div></div>
+    </div>
+
+    <div class="section">
+      <div class="titre-sec"><span class="num">01</span><span>Le bien</span></div>
+      <div class="sous">{{ v.lbl_proprio }}</div>
+      <div class="proprio">
+        <div><div class="k">{{ v.lbl_proprio }}</div><div class="v">{{ d.proprietaire.nom }}</div></div>
+        <div><div class="k">Forme · SIREN</div><div class="v">{{ c.forme_siren }}</div></div>
+        <div><div class="k">Représenté par</div><div class="v">{{ d.proprietaire.represente_par }}</div></div>
+        <div><div class="k">{{ "Contact" if d.proprietaire.adresse is defined else "Adresse · contact" }}</div><div class="v">{{ d.proprietaire.contact }}</div></div>
+        {% if d.proprietaire.adresse %}<div class="adresse"><div class="k">Adresse</div><div class="v">{{ d.proprietaire.adresse }}</div></div>{% endif %}
+      </div>
+      <div class="sous">{{ v.mot_local }}</div>
+      <p class="texte" style="margin-top: 7px">{{ d.bien.description }}</p>
+      <table class="tab">
+        <tr><th style="width: 43.5%">Niveau</th><th>Affectation</th><th class="r">Surface</th></tr>
+        {% for n in c.niveaux %}
+        <tr><td>{{ n.niveau }}</td><td>{{ n.affectation }}</td><td class="r">{{ n.surface_txt }}</td></tr>
+        {% endfor %}
+        <tr class="total"><td>Total</td><td>{{ c.libelle_total }}</td><td class="r">{{ c.surface_totale_txt }}</td></tr>
+      </table>
+      <div class="faits">
+        {% for k, val in c.faits %}<div class="fait"><div class="k">{{ k }}</div><div class="v">{{ val }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="titre-sec"><span class="num">02</span><span>Situation et environnement</span></div>
+      <div class="cartes">
+        <div class="carte"><h3>Localisation et accès</h3><p>{{ d.situation.localisation }}</p></div>
+        <div class="carte"><h3>Environnement économique</h3><p>{{ d.situation.economie }}</p></div>
+        <div class="carte fonce"><h3>Atouts et limites</h3>
+          <ul class="puces">
+            {% for a in d.situation.atouts %}<li>{{ a }}</li>{% endfor %}
+            {% for l in d.situation.limites %}<li class="limite">{{ l }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% if c.sources_txt %}<p class="sources">Sources : {{ c.sources_txt }}</p>{% endif %}
+    </div>
+
+    <div class="section">
+      <div class="titre-sec"><span class="num">03</span><span>Méthode et références de marché</span></div>
+      <p class="methode">{{ v.methode }}</p>
+      <table class="tab refs">
+        <tr><th style="width: 19%">Secteur</th><th style="width: 20%">{{ v.col_nature }}</th><th class="r" style="width: 10%">Surface</th><th class="r" style="width: 18%">{{ v.col_prix }}</th><th class="r" style="width: 12%">{{ v.col_m2 }}</th><th style="padding-left: 18px">Annonce</th></tr>
+        {% for r in c.references %}
+        <tr><td>{{ r.secteur }}</td><td>{{ r.nature }}</td><td class="r">{{ r.surface_txt }}</td><td class="r">{{ r.prix_txt }}</td><td class="r">{{ r.m2_txt }}</td><td style="padding-left: 18px">{{ r.portail }}</td></tr>
+        {% endfor %}
+      </table>
+      <p class="note">{{ c.note_refs }}</p>
+    </div>
+  </div>
+  {{ pied(1) }}
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  {{ decor(2, 151, 114) }}
+  <div class="contenu" data-contenu style="padding-top: 102.5px">
+    <div class="titre-sec"><span class="num">04</span><span>Notre avis de valeur</span></div>
+    <div class="valeur">
+      <div class="g">
+        <div class="lbl">{{ v.lbl_valeur }}</div>
+        <div class="gros"><span class="n" style="font-size: {{ c.gros_taille }}px">{{ c.gros_chiffre }}</span><span class="u">{{ c.gros_unite }}</span></div>
+        <div class="duo">
+          <div><div class="k">{{ c.duo1_k }}</div><div class="v">{{ c.duo1_v }}<span class="u2">{{ c.duo1_u }}</span></div></div>
+          <div><div class="k">{{ c.duo2_k }}</div><div class="v">{{ c.duo2_v }}<span class="u2">{{ c.duo2_u }}</span></div></div>
+        </div>
+        <div class="calcul">{{ c.calcul }}</div>
+      </div>
+      <div class="d">
+        <div><div class="k">Fourchette basse</div><div class="v">{{ c.fourchette_basse }}</div></div>
+        <div><div class="k">Fourchette haute</div><div class="v">{{ c.fourchette_haute }}</div></div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top: 24px">
+      <div class="titre-sec"><span class="num">05</span><span>Notre recommandation</span></div>
+      <div class="cartes reco">
+        <div class="carte"><h3>{{ v.lbl_annonce }}</h3><div class="gros-accent">{{ c.annonce_gros }}</div><p>{{ c.annonce_texte }}</p></div>
+        <div class="carte"><h3>{{ v.lbl_profil }}</h3><p>{{ d.recommandation.profil }}</p></div>
+        <div class="carte"><h3>Avant la mise sur le marché</h3>
+          <ul class="puces">{% for p in c.avant_marche %}<li>{{ p }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top: 25px">
+      <div class="titre-sec"><span class="num">06</span><span>Pourquoi confier ce mandat à Mosaic</span></div>
+      <div class="cartes">
+        <div class="carte" style="border-top: 1px solid var(--carte)">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 2.49a3.97 3.97 0 1 0 0 7.94 3.97 3.97 0 1 0 0-7.94z"/><path d="M4.06 21.49v-2.26a5.1 5.1 0 0 1 5.1-5.11h5.68a5.1 5.1 0 0 1 5.1 5.11v2.26"/></svg></div>
+          <h3>Un expert dédié</h3><p>Votre interlocuteur unique, de l'estimation à la remise des clés.</p></div>
+        <div class="carte" style="border-top: 1px solid var(--carte)">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M9.72 3.55h4.55V8.1h-4.55z"/><path d="M12 8.1l-5.85 7.8M12 8.1l5.85 7.8"/><path d="M3.87 15.9h4.55v4.55h-4.55z"/><path d="M15.57 15.9h4.55v4.55h-4.55z"/></svg></div>
+          <h3>Diffusé sur les 3 portails leaders</h3><p>En ligne 24 h maximum après le reportage photo HD.</p></div>
+        <div class="carte" style="border-top: 1px solid var(--carte)">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 10.31a1.69 1.69 0 1 0 0 3.38 1.69 1.69 0 1 0 0-3.38z" fill="currentColor" stroke="none"/><path d="M12 2.51a9.49 9.49 0 1 0 0 18.98 9.49 9.49 0 1 0 0-18.98z"/><path d="M12 6.73a5.27 5.27 0 1 0 0 10.54 5.27 5.27 0 1 0 0-10.54z"/></svg></div>
+          <h3>Un marketing ciblé</h3><p>E-mailing automatisé, prospection des entreprises et publicité Google et Meta.</p></div>
+      </div>
+      <div class="cta">
+        <div class="bouton">{{ v.bouton }} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M3.5 12h15.5"/><path d="M14.5 6l4.5 6-4.5 6"/></svg></div>
+        <div class="t">{{ d.conseiller_titre or "Votre consultant" }} vous accompagne dès la signature du mandat.</div>
+      </div>
+    </div>
+
+    <div class="signature">
+      <div>
+        <div class="nom">{{ c.signataire_nom }}</div>
+        <div class="ligne">{{ c.signataire_qualite }} · Mosaic Immobilier</div>
+        <div class="ligne">{{ c.signataire_contact }}</div>
+      </div>
+      <div class="validite">Avis valable jusqu'au <b>{{ c.valable_jusqu_au }}</b></div>
+    </div>
+
+    <div class="cadre">
+      <div class="lbl" style="font-size: 9.5px">Cadre de cet avis</div>
+      <p>{{ c.cadre }}</p>
+    </div>
+  </div>
+  {{ pied(2) }}
+</section>
+</body>
+</html>

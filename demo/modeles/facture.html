@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{% if c.proforma %}Facture pro forma {{ c.dossier }}{% elif c.avoir %}Avoir {{ c.numero }}{% else %}Facture {{ c.numero }}{% endif %} · Mosaic Immobilier</title>
+<style>
+@font-face { font-family: "Figtree"; font-weight: 400; src: url("{{ assets }}/Figtree-Regular.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("{{ assets }}/Figtree-Medium.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("{{ assets }}/Figtree-SemiBold.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("{{ assets }}/Figtree-Bold.ttf"); }
+@page { size: A4; margin: 0; }
+:root {
+  --bleu: #003269; --accent: #009FE2; --nuit: #001B4D; --tuile: #EEF3F8;
+  --gris: #4A5A75; --filet: #C9D3E0; --carte: #DCE3EC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Figtree", sans-serif; font-weight: 400; color: var(--bleu);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+b, strong { font-weight: 700; }
+.page { position: relative; width: 794px; height: 1123px; overflow: hidden; padding: 0 61px 0 60px; background: #fff; }
+.contenu { position: relative; }
+
+/* Décor */
+.carre { position: absolute; top: 0; right: 0; width: 91px; height: 91px; background: var(--bleu); }
+.points { position: absolute; left: 596px; top: 36px; width: 86.45px; height: 50px;
+  background-image: radial-gradient(circle, #D3DBE6 1.25px, transparent 1.6px);
+  background-size: 12.35px 12.5px; }
+.barre { position: absolute; left: 0; top: 227px; height: 112px; width: 6px; background: var(--accent); }
+.filigrane { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-32deg);
+  font-weight: 700; font-size: 190px; letter-spacing: 0.14em; color: rgba(0,159,226,0.07);
+  white-space: nowrap; pointer-events: none; z-index: 5; }
+
+/* En-tête */
+.logo { position: absolute; left: 60px; top: 56px; width: 158px; }
+.entete { padding-top: 124px; }
+.surtitre { font-weight: 700; font-size: 11.5px; letter-spacing: 0.145em; color: var(--accent); text-transform: uppercase; }
+h1 { font-weight: 700; font-size: 27.9px; line-height: 1.1; margin-top: 6px; letter-spacing: -0.003em; }
+.accroche { font-size: 13.35px; color: var(--gris); margin-top: 7px; }
+.tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.tuile { background: var(--tuile); height: 46px; padding: 9px 10px 0; }
+.lbl { font-weight: 700; font-size: 8.8px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
+.tuile .val { font-weight: 700; font-size: 11.6px; margin-top: 5px; white-space: nowrap; }
+
+/* Parties */
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.partie { padding: 2px 0 2px 0; }
+.partie.client { border-left: 3px solid var(--bleu); padding-left: 14px; }
+.partie .nom { font-weight: 700; font-size: 13px; margin-top: 6px; }
+.partie .ligne { font-size: 10.6px; line-height: 15px; color: var(--gris); margin-top: 2px; }
+
+/* Détail */
+table { width: 100%; border-collapse: collapse; }
+.tab { margin-top: 40px; font-size: 10.75px; }
+.tab th { background: var(--tuile); font-weight: 700; text-align: left; padding: 6px 12px 5px; height: 26px; white-space: nowrap; }
+.tab td { padding: 11px 12px 11px; border-bottom: 1px solid var(--carte); color: var(--gris); vertical-align: top; }
+.tab td.des b { color: var(--bleu); display: block; font-size: 12px; }
+.tab td.des span { display: block; font-size: 10.4px; line-height: 15px; margin-top: 4px; max-width: 470px; }
+.tab td.r { text-align: right; white-space: nowrap; font-size: 12px; color: var(--bleu); }
+.tab th.r { text-align: right; }
+
+.bas-tab { display: grid; grid-template-columns: 1fr 330px; gap: 24px; margin-top: 12px; align-items: end; }
+.lettres { font-size: 9.6px; line-height: 14px; color: var(--gris); }
+.lettres b { color: var(--bleu); }
+.totaux .l { display: flex; justify-content: space-between; font-size: 11.4px; padding: 4px 12px; color: var(--gris); }
+.totaux .l b { color: var(--bleu); }
+.net { display: flex; justify-content: space-between; align-items: center; background: var(--bleu); color: #fff; height: 50px; padding: 0 14px; margin-top: 6px; }
+.net .k { font-weight: 700; font-size: 10.1px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.net .v { font-weight: 700; font-size: 23px; white-space: nowrap; }
+
+/* Règlement */
+.reglement { display: flex; justify-content: space-between; align-items: stretch; border: 1px solid var(--carte); border-top: 3px solid var(--accent); margin-top: 46px; }
+.rg-g { flex: 1; padding: 13px 16px 11px; }
+.rg-d { width: 150px; border-left: 1px solid var(--carte); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; }
+.echeance { font-size: 12px; color: var(--gris); margin-top: 5px; }
+.echeance b { color: var(--bleu); }
+.banque { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 4px; margin-top: 10px; font-size: 10.4px; }
+.banque div { display: contents; }
+.banque .k { color: var(--gris); white-space: nowrap; }
+.banque .v { font-weight: 700; white-space: nowrap; letter-spacing: 0.01em; }
+.qr { width: 78px; height: 78px; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr-t { font-weight: 700; font-size: 10.6px; margin-top: 8px; }
+.qr-s { font-size: 9px; color: var(--gris); margin-top: 1px; }
+.conditions { font-size: 8.6px; line-height: 12.5px; color: var(--gris); margin-top: 10px; }
+.merci { position: absolute; left: 60px; right: 61px; }
+.merci .mt { font-weight: 700; color: var(--bleu); }
+.merci .ms { font-size: 10.4px; color: var(--gris); }
+/* Variante A : signature centrée au-dessus du pied de page */
+.merci-a { top: 968px; text-align: center; }
+.merci-a .mt { font-size: 15px; }
+.merci-a .ms { margin-top: 4px; }
+/* Variante B : bandeau clair pleine largeur, merci à gauche, contact à droite */
+.merci-b { top: 974px; height: 44px; background: var(--tuile); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-left: 3px solid var(--accent); }
+.merci-b .mt { font-size: 13px; }
+
+/* Pied de page */
+/* Trame commune de tous les documents (js/trame.js, 1.181.0) : décor, haut des pages suivantes, pied de page */
+.carre.n { width: 31px; height: 31px; }
+.points.n { left: 693.8px; top: 1.75px; width: 61.75px; height: 25px; }
+.logoN { position: absolute; left: 60px; top: 49px; width: 112.6px; }
+.nomN { position: absolute; right: 60px; top: 62px; font-weight: 700; font-size: 10px; line-height: 1.2; color: var(--bleu); }
+.pied { position: absolute; left: 60px; right: 60px; top: 1037px; text-align: center; }
+.pied .filet { position: relative; height: 12px; }
+.pied .filet::before, .pied .filet::after { content: ""; position: absolute; top: 5.5px; height: 1px; background: var(--bleu); }
+.pied .filet::before { left: 0; right: calc(50% + 12px); }
+.pied .filet::after { right: 0; left: calc(50% + 12px); }
+.pied .losange { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.pied .losange i { display: block; width: 8.5px; height: 8.5px; background: var(--accent); transform: rotate(45deg); margin: 2px 0; }
+.pied p { font-size: 7.47px; line-height: 11.5px; color: var(--gris); }
+.pied .lignes { margin-top: 5px; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="carre"></div>
+  <div class="points"></div>
+  <div class="barre"></div>
+  {% if d.test %}<div class="filigrane">TEST</div>{% endif %}
+  <img class="logo" src="{{ assets }}/logo_mosaic.png" alt="Mosaic Immobilier">
+
+  <div class="contenu" data-contenu>
+    <div class="entete">
+      <div class="surtitre">{% if d.test %}Test · {% endif %}{% if c.proforma %}Facture pro forma{% elif c.avoir %}Avoir{% else %}Facture{% endif %} · {{ c.titre }}</div>
+      <h1>{% if c.proforma %}Facture pro forma{% elif c.avoir %}Avoir n° {{ c.numero }}{% else %}Facture n° {{ c.numero }}{% endif %}</h1>
+      <div class="accroche">{{ c.accroche }}</div>
+      {% if c.proforma %}<div class="accroche"><b>Document sans valeur comptable.</b> La facture définitive sera émise à la signature de l'acte authentique.</div>{% endif %}
+    </div>
+    <div class="tuiles">
+      <div class="tuile"><div class="lbl">{% if c.proforma %}Établie le{% elif c.avoir %}Date de l'avoir{% else %}Date de facture{% endif %}</div><div class="val">{{ c.date_facture }}</div></div>
+      <div class="tuile"><div class="lbl">{{ c.lbl_prestation }}</div><div class="val">{{ c.date_prestation }}</div></div>
+      <div class="tuile"><div class="lbl">Échéance</div><div class="val">{{ c.echeance_tuile or c.echeance }}</div></div>
+      <div class="tuile"><div class="lbl">Dossier</div><div class="val">{{ c.dossier }}</div></div>
+    </div>
+
+    <div class="parties">
+      <div class="partie">
+        <div class="lbl">Émetteur</div>
+        <div class="nom">SAS MOSAIC IMMOBILIER</div>
+        <div class="ligne">57 avenue Docteur Raymond Picaud, 06400 Cannes</div>
+        <div class="ligne">SIREN 992 079 053 · TVA FR42 992 079 053</div>
+      </div>
+      <div class="partie client">
+        <div class="lbl">Facturé à</div>
+        <div class="nom">{{ d.client.nom }}</div>
+        <div class="ligne">{{ d.client.adresse|join(", ") }}</div>
+        {% if c.pro %}<div class="ligne">SIREN {{ d.client.siren }} · TVA {{ d.client.tva }}</div>{% endif %}
+      </div>
+    </div>
+
+    <table class="tab">
+      <tr><th>Désignation</th><th class="r">Montant HT</th></tr>
+      {% for l in c.lignes %}
+      <tr>
+        <td class="des"><b>{{ l.designation }}{% if l.detail %} · {{ l.detail }}{% endif %}</b>{% if loop.first %}<span>{{ c.description }}</span>{% endif %}</td>
+        <td class="r">{{ l.ht }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div class="bas-tab">
+      <div class="lettres">
+        {% if c.proforma %}Honoraires d'un montant de <b>{{ c.en_lettres }}</b> toutes taxes comprises, dus à la signature de l'acte authentique.{% elif c.avoir %}Arrêté le présent avoir à la somme de <b>{{ c.en_lettres }}</b> toutes taxes comprises, en déduction de la facture n° {{ c.avoir.numero }} du {{ c.avoir.date }}.{% else %}Arrêtée la présente facture à la somme de <b>{{ c.en_lettres }}</b> toutes taxes comprises.{% endif %}<br>
+        Prestation de services · {{ c.mention_tva }}
+      </div>
+      <div class="totaux">
+        <div class="l"><span>Total HT</span><b>{{ c.total_ht }}</b></div>
+        {% for t in c.tvas %}<div class="l"><span>TVA {{ t.taux }}</span><b>{{ t.montant }}</b></div>{% endfor %}
+        <div class="net"><span class="k">{% if c.proforma %}Total TTC{% elif c.avoir %}Net à votre crédit TTC{% else %}Net à payer TTC{% endif %}</span><span class="v">{{ c.total_ttc }}</span></div>
+      </div>
+    </div>
+
+    <div class="reglement">
+      <div class="rg-g">
+        <div class="lbl">{% if c.avoir %}Avoir{% else %}Règlement par virement{% endif %}</div>
+        <div class="echeance">{% if c.a_regler %}{{ c.a_regler|safe }}{% else %}À régler au plus tard le <b>{{ c.echeance }}</b>{% endif %}</div>
+        <div class="banque">
+          <div><span class="k">Titulaire</span><span class="v">{{ d.banque.titulaire }}</span></div>
+          <div><span class="k">Banque</span><span class="v">{{ d.banque.nom }}</span></div>
+          <div><span class="k">IBAN</span><span class="v">{{ d.banque.iban }}</span></div>
+          <div><span class="k">BIC</span><span class="v">{{ d.banque.bic }}</span></div>
+          <div><span class="k">Référence</span><span class="v">{{ c.numero }}</span></div>
+        </div>
+      </div>
+      {% if c.qr %}
+      <div class="rg-d">
+        <div class="qr">{{ c.qr|safe }}</div>
+        <div class="qr-t">Scannez pour payer</div>
+        <div class="qr-s">avec votre appli bancaire</div>
+      </div>
+      {% endif %}
+    </div>
+    <p class="conditions">Paiement {{ c.conditions }}. Aucun escompte pour paiement anticipé. En cas de retard, pénalités au taux de {{ d.conditions.penalites }}, exigibles sans rappel{% if c.pro %}, et indemnité forfaitaire pour frais de recouvrement de 40&nbsp;€ (art. L441-10 et D441-5 du Code de commerce){% endif %}.</p>
+
+  </div>
+
+  {% set mv = d.merci or "a" %}
+  <div class="merci merci-{{ mv }}">
+    <div class="mt">Merci de votre confiance.</div>
+    <div class="ms">Une question sur cette facture ? 04&nbsp;93&nbsp;48&nbsp;27&nbsp;09 · facturation@mosaicimmobilier.com</div>
+  </div>
+
+  <!-- Pied de page légal : toujours contact@mosaicimmobilier.com (règle fixe de Joseph, 21/10/2026). Seule la ligne « Merci » porte facturation@. -->
+  <div class="pied" data-pied>
+    <div class="filet"><div class="losange"><i></i></div></div>
+    <div class="lignes">
+      <p>SAS MOSAIC IMMOBILIER au capital de 1 500 € · 57 av. du Dr Raymond Picaud, 06400 Cannes · SIREN 992 079 053 · RCS Cannes · TVA FR42 992 079 053</p>
+      <p>Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 0605 2025 000 000 187 délivrée par la CCI Nice Côte d'Azur · Titulaire ne recevant ni fonds, ni effets, ni valeurs</p>
+      <p>Garantie financière et assurance RCP : GALIAN-SMABTP, n° GF0000012169 · Barème d'honoraires sur www.mosaicimmobilier.com</p>
+      <p>04 93 48 27 09 · contact@mosaicimmobilier.com · www.mosaicimmobilier.com · {% if c.proforma %}Facture pro forma n° {{ c.dossier }}{% elif c.avoir %}Avoir n° {{ c.numero }}{% else %}Facture n° {{ c.numero }}{% endif %} · Page 1/1</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
