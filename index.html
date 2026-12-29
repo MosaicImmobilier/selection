@@ -768,7 +768,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   const adresseDe = (b) => [b.adresse, [b.code_postal, b.ville].filter(Boolean).join(" ")].filter((x) => String(x || "").trim()).join(", ");
   function carteBon(x, i, signe) {
     const b = x.contenu.bien || {}, v = x.visite;
-    const prix = b.operation === "vente" ? (b.prix ? [euros(b.prix), "Prix de vente"] : null) : (b.loyer_mois ? [euros(b.loyer_mois), "HT HC par mois"] : null);
+    const prix = b.operation === "vente" ? (b.prix ? [euros(b.prix), b.prix_mention ? `Prix de vente ${b.prix_mention}` : "Prix de vente"] : null) : (b.loyer_mois ? [euros(b.loyer_mois), "HT HC par mois"] : null);
     const adr = adresseDe(b);
     return `<div class="bv-bien"><div><div class="lbl">${b.operation === "vente" ? "À vendre" : "À louer"}${b.reference ? ` · Réf. ${e(b.reference)}` : b.mandat ? ` · Mandat ${e(b.mandat)}` : ""}</div><h3>${e(designation(b))}</h3>${b.secteur ? `<div class="sous">${e(b.secteur)}</div>` : ""}</div>
       ${prix ? `<div class="prix">${e(prix[0])}<small>${e(prix[1])}</small></div>` : "<div></div>"}
